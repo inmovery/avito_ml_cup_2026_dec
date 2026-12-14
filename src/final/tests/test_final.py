@@ -9,15 +9,7 @@ import pytest
 
 from src.final import common
 from src.final.common import Layout, feed_zscore, ndcg_per_feed, paired, user_folds, user_groups
-from src.final.members import (
-    OldRecipe,
-    build_oldrecipe_pkg,
-    check_permutation,
-    light_weight,
-    package_layout,
-    pkg_to_v2,
-    pool_z,
-)
+from src.final.members import pool_z
 from src.final.write_submission import break_ties, count_ties, join_to_sample, within_feed_rank
 
 
@@ -25,101 +17,27 @@ def rand_layout(rng, n_feeds=50, lo=1, hi=80):
     return Layout.from_sizes(rng.integers(lo, hi, n_feeds))
 
 
-def rand_pkg2v2(rng, L):
-    perm_f = rng.permutation(L.n_feeds)
-    return np.concatenate([L.indptr[f] + rng.permutation(L.sizes[f]) for f in perm_f]).astype(np.int64)
-
-
-# ----------------------------------------------------------------------------------------- pkg -> v2
-def test_pkg_to_v2_roundtrip_and_layout():
-    rng = np.random.default_rng(1)
-    L = rand_layout(rng)
-    m = rand_pkg2v2(rng, L)
-    check_permutation(m, L.n_rows)
-    x_v2 = rng.normal(size=L.n_rows).astype(np.float32)
-    x_pkg = x_v2[m]                       # то, что пишет пакет
-    assert np.array_equal(pkg_to_v2(x_pkg, m), x_v2)
-    Lp = package_layout(m, L)
-    assert Lp.n_rows == L.n_rows and sorted(Lp.sizes) == sorted(L.sizes)
-    # каждая лента пакета = ровно одна лента v2
-    fr_v2_of_pkg = L.feed_of_row[m]
-    for f in range(Lp.n_feeds):
-        assert len(np.unique(fr_v2_of_pkg[Lp.indptr[f]:Lp.indptr[f + 1]])) == 1
-
-
-def test_pkg2v2_rejects_bad_mapping():
-    rng = np.random.default_rng(2)
-    L = rand_layout(rng)
-    m = rand_pkg2v2(rng, L)
-    bad = m.copy()
-    bad[0] = bad[1]
-    with pytest.raises(ValueError):
-        check_permutation(bad, L.n_rows)
-    # не по лентам подряд
-    swap = m.copy()
-    i, j = 0, L.n_rows - 1
-    swap[i], swap[j] = swap[j], swap[i]
-    if L.feed_of_row[m[i]] != L.feed_of_row[m[j]]:
-        with pytest.raises(ValueError):
-            package_layout(swap, L)
-
-
 # ----------------------------------------------------------------------------------------- z-pooling
-def test_zscore_numba_matches_numpy():
+def test_zscore():
     rng = np.random.default_rng(3)
     L = rand_layout(rng)
-    x = (rng.normal(size=L.n_rows) * 5 + 2).astype(np.float32)
-    a = feed_zscore(L, x, exact=True)
-    b = feed_zscore(L, x, exact=False)
-    assert np.allclose(a, b, atol=2e-5)
+    z = feed_zscore(L, (rng.normal(size=L.n_rows) * 5 + 2).astype(np.float32))
+    assert z.dtype == np.float32
     for f in range(L.n_feeds):
-        seg = b[L.indptr[f]:L.indptr[f + 1]]
+        seg = z[L.indptr[f]:L.indptr[f + 1]]
         if len(seg) > 1:
             assert abs(seg.mean()) < 1e-4 and abs(seg.std() - 1) < 1e-3
     # константная лента -> нули
-    Lc = Layout.from_sizes([4])
-    assert np.all(feed_zscore(Lc, np.ones(4, np.float32)) == 0)
+    assert np.all(feed_zscore(Layout.from_sizes([4]), np.ones(4, np.float32)) == 0)
 
 
-def test_oldrecipe_pool_and_admixture_rule(tmp_path):
+def test_pool_is_mean_of_z():
     rng = np.random.default_rng(4)
-    L = Layout.from_sizes(np.r_[rng.integers(2, 49, 20), rng.integers(50, 90, 20)])
-    m = rand_pkg2v2(rng, L)
-    Lp = package_layout(m, L)
-    full, light = ["a", "b", "c"], ["p", "q"]
-    rel = rng.normal(size=L.n_rows).astype(np.float32)
-    data_v2 = {}
-    for name in full + light:
-        for b in ("finetuned", "train_only"):
-            x = (rel + rng.normal(size=L.n_rows)).astype(np.float32)
-            data_v2[(name, b)] = x
-            fn = f"nn_{name}_T_val_oof.npy" if b == "finetuned" else f"nn_{name}_trainonly_val.npy"
-            np.save(tmp_path / fn, x[m])
-    rec = OldRecipe(dir=tmp_path, finetune_tag="T", full_view=full, popularity_light=light)
-    res = build_oldrecipe_pkg(rec, Lp, "val")
-    got = pkg_to_v2(res["final"], m)
-
-    # эталон в порядке v2, float64
-    def z(x):
-        return feed_zscore(L, x, exact=False).astype(np.float64)
-
-    w = np.where(np.repeat(L.sizes, L.sizes) >= 50, 0.2, 0.4)
-    br = {}
-    for b in ("finetuned", "train_only"):
-        pf = np.mean([z(data_v2[(n, b)]) for n in full], 0)
-        pl = np.mean([z(data_v2[(n, b)]) for n in light], 0)
-        br[b] = (1 - w) * z(pf) + w * z(pl)
-    ref = 0.5 * z(br["finetuned"]) + 0.5 * z(br["train_only"])
-    assert np.allclose(got, ref, atol=1e-4)
-    # правило 0.4 / 0.2 по строкам
-    wl = light_weight(L, 0.2, 0.4, 50)
-    assert wl.dtype == np.float32
-    assert np.all(wl[np.repeat(L.sizes < 50, L.sizes)] == np.float32(0.4))
-    assert np.all(wl[np.repeat(L.sizes >= 50, L.sizes)] == np.float32(0.2))
-    assert light_weight(L, 0.2, None, None) == 0.2
-    # pool_z — это mean по z
-    arrs = [data_v2[(n, "finetuned")] for n in full]
+    L = rand_layout(rng)
+    arrs = [rng.normal(size=L.n_rows).astype(np.float32) for _ in range(3)]
     assert np.allclose(pool_z(L, arrs), np.mean([feed_zscore(L, a) for a in arrs], 0))
+    with pytest.raises(ValueError):
+        pool_z(L, [])
 
 
 # ----------------------------------------------------------------------------------------- NDCG
@@ -295,12 +213,11 @@ def test_end_to_end_synthetic(tmp_path):
     members.main(["--config", str(cfg_path)])
     out = tmp_path / "syn" / "final"
     pools = {p.name for p in (out / "pools").glob("*_val.npy")}
-    assert pools == {"oldrecipe_ft_val.npy", "oldrecipe_to_val.npy", "oldrecipe_val.npy", "old_gen2_val.npy",
-                     "tC_val.npy", "tD_val.npy"}
+    assert pools == {"tB_val.npy", "tC_val.npy", "tD_val.npy"}
     cfg = load_toml(cfg_path)
     rep = blend.run(cfg, tmp_path / "syn")
-    assert rep["families"][0] == "oldrecipe"
-    assert set(rep["families"]) == {"oldrecipe", "old_gen2", "tC", "tD"}
+    assert rep["families"][0] == "tD"
+    assert set(rep["families"]) == {"tB", "tC", "tD"}
     rb = branches.run(cfg, tmp_path / "syn")
     assert set(rb) == {"stacker", "gate", "mmr", "rerank"}
     sel = json.load(open(out / "selected.json"))

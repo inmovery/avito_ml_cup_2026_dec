@@ -32,7 +32,7 @@ OLD_ALL = ["old_cv", "old_hist", "old_xp", "old_ctx_nd", "old_ctx_comp", "old_pr
            "old_elsa", "old_recon"]
 # имя -> (добавить группы, убрать группы)
 ARMS: Dict[str, Tuple[List[str], List[str]]] = {
-    # сигналы avito_cup_new
+    # ранее собранные сигналы
     "old_pop8": (["old_cv", "old_hist"], []),
     "old_xp": (["old_xp"], []),
     "old_ctx_nd": (["old_ctx_nd"], []),
@@ -92,7 +92,7 @@ COMBOS: Dict[str, Tuple[List[str], List[str]]] = {
     "rel_A": (["rel_A"], []),
     "rel_AB": (["rel_A", "rel_B"], []),
     "core4_relAB": (CORE4 + ["rel_A", "rel_B"], []),
-    # волна 4: новые сигналы (build_new2.py) и пересобранные из кода avito_cup_new (prandom, a3)
+    # волна 4: новые сигналы (build_new2.py) и пересобранные из прежнего кода (prandom, a3)
     "n_fdev": (["n_fdev"], []),
     "n_ftaste": (["n_ftaste"], []),
     "n_cattrans": (["n_cattrans"], []),
@@ -280,7 +280,7 @@ def join_anchor(d: Data) -> np.ndarray:
     import pyarrow.parquet as pq
     rm = pq.read_table(OLD_CANON / "val_rowmap.parquet").to_pydict()
     okeys = (np.asarray(rm["feed_id"], np.int64) << 31) | np.asarray(rm["item_id"], np.int64)
-    a = np.load(OLD_MEMBERS / "anchor_s8_m2_fdxB_l04_val.npy")[np.asarray(rm["canonical_row_idx"], np.int64)]
+    a = np.load(OLD_MEMBERS / "anchor_val.npy")[np.asarray(rm["canonical_row_idx"], np.int64)]
     ip = d.ip["val"]
     fid = np.load(MM / "val" / "feed_id.npy")
     vk = (np.repeat(fid, np.diff(ip)).astype(np.int64) << 31) | np.load(MM / "val" / "cand_item_id.npy").astype(np.int64)

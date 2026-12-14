@@ -31,7 +31,7 @@ ARM = re.compile(r"arm (\S+): feats=(\d+) k=(\d+) val=([\d.]+) stale=([\d.]+) ho
 STAGES = [
     ("null", "1. Калибровка шума"), ("c_", "2. Комбинации"), ("v_", "3. Повторы на других сидах"),
     ("n4_", "4. Новые сигналы"), ("o5_", "5. prandom и a3"), ("h6_", "6. Hold из случайных лент"),
-    ("w7_", "7. Максимальные сборки"), ("w8", "8. Входы открытого рецепта"), ("", "1. Скрининг"),
+    ("w7_", "7. Максимальные сборки"), ("w8", "8. Внешние входы"), ("", "1. Скрининг"),
 ]
 BASE_951 = 0.36785  # база основного прогона: в логах с кэшем строка базы не печатается
 CACHED_BASE = {"1951": 0.36839, "2951": 0.36844}
@@ -69,7 +69,7 @@ def parse() -> tuple[list[dict], dict[str, float]]:
                 z_model=round(d / (se**2 + SIGMA**2) ** 0.5, 1) if se else "",
                 val=arms.get(arm, {}).get("val", ""), d_early=float(s[5]), d_late=float(s[6]),
                 d_stale=float(s[7]), d_hold=float(s[8]), z_hold=float(s[9]), d_cold=float(s[10]),
-                # в первом прогоне волны 8 входы открытого рецепта были перемешаны по строкам
+                # в первом прогоне волны 8 внешние входы были перемешаны по строкам
                 valid=0 if tag == "w8_s951" and arm in ("max_pos_old", "old_in34") else 1, log=path.name))
     # val для строк, взятых из кэша: значение Δ плюс база
     for r in rows:
@@ -132,7 +132,7 @@ def write_md(rows, summ, nulls) -> None:
     (OUT / "sigsearch_runs.md").write_text("\n".join(L), encoding="utf-8", newline="\n")
 
 
-INK, INK2, GRID, BLUE, ORANGE = "#191919", "#666666", "#e6e6e6", "#2a78d6", "#eb6834"
+INK, INK2, GRID, BLUE = "#191919", "#666666", "#e6e6e6", "#2a78d6"
 
 
 def svg(w, h, title, body) -> str:
@@ -145,7 +145,7 @@ def t(x, y, s, anchor="start", fill=INK, size=13, weight=400) -> str:
     return f'<text x="{x:.1f}" y="{y:.1f}" text-anchor="{anchor}" fill="{fill}" font-size="{size}" font-weight="{weight}">{s}</text>'
 
 
-LABELS = {"max_pos_old": "max_pos + входы открытого рецепта", "max_pos": "max_pos: 11 групп вместе",
+LABELS = {"max_pos_old": "max_pos + внешние входы", "max_pos": "max_pos: 11 групп вместе",
           "re_all": "re_all: 7 групп вместе", "core4_luo": "core4 + популярность", "core4": "core4: 4 группы",
           "pair_enc_l18": "кодировщик + геометрия ленты", "new_local18": "геометрия ленты",
           "re_encoder": "кодировщик истории", "re_comp": "конкуренция за историю",
@@ -180,30 +180,27 @@ def chart_sets(summ) -> str:
 
 
 def chart_levels(summ) -> str:
-    best = max(s["val"] for s in summ)
+    by = {x["arm"]: x["val"] for x in summ}
     # полный val, 14 423 ленты; источники — docs/results.md
-    items = [("T-B, трансформер", 0.35809, 0), ("T-C, HSTU + DCNv2 + SetRank", 0.37063, 0), ("T-D, деревья на всём train", 0.37282, 0),
-             ("Бленд трёх моделей v2", 0.37581, 0), ("Деревья стенда, среднее 3 сидов", best, 0),
-             ("Один учитель открытого рецепта, лучший", 0.39843, 1), ("Пул 8 учителей открытого рецепта", 0.40184, 1),
-             ("Якорь: ансамбль студентов", 0.40225, 1)]
-    W, L, R, top, row = 860, 300, 90, 92, 30
+    items = [("T-B, трансформер", 0.35809), ("T-C, HSTU + DCNv2 + SetRank", 0.37063), ("T-D, деревья на всём train", 0.37282),
+             ("Бленд трёх моделей", 0.37581), ("Деревья стенда, база", 0.36776),
+             ("Деревья стенда, 11 групп сигналов", by["max_pos"]), ("То же и 35 внешних входов", by["max_pos_old"])]
+    W, L, R, top, row = 860, 300, 90, 70, 30
     H = top + row * len(items) + 44
-    lo, hi = 0.35, 0.41
+    lo, hi = 0.35, 0.38
     X = lambda v: L + (v - lo) / (hi - lo) * (W - L - R)
     bot = top + row * len(items)
     B = [t(16, 26, "Модели проекта на полном val (14 423 ленты)", size=16, weight=600),
-         t(16, 47, "NDCG, больше — лучше. Ось начинается с 0.35.", fill=INK2)]
-    for x, c, s in ((16, BLUE, "модели avito_v2"), (170, ORANGE, "открытый рецепт hivaze, наш запуск")):
-        B += [f'<circle cx="{x+5}" cy="66" r="5" fill="{c}"/>', t(x + 16, 70, s, fill=INK2)]
+         t(16, 47, "NDCG, больше — лучше. Ось начинается с 0.35. Деревья стенда учились на 5% train.", fill=INK2)]
     for i in range(7):
-        v = 0.35 + i * 0.01
+        v = 0.35 + i * 0.005
         B += [f'<line x1="{X(v):.1f}" x2="{X(v):.1f}" y1="{top-4}" y2="{bot}" stroke="{GRID}"/>',
-              t(X(v), bot + 20, f"{v:.2f}", "middle", INK2, 12)]
-    for i, (n, v, c) in enumerate(items):
+              t(X(v), bot + 20, f"{v:.3f}", "middle", INK2, 12)]
+    for i, (n, v) in enumerate(items):
         y = top + row * i + row / 2
         B += [t(L - 12, y + 4, n, "end"),
-              f'<line x1="{X(lo):.1f}" x2="{X(v):.1f}" y1="{y}" y2="{y}" stroke="{ORANGE if c else BLUE}" stroke-width="2" opacity=".35"/>',
-              f'<circle cx="{X(v):.1f}" cy="{y}" r="6" fill="{ORANGE if c else BLUE}"/>', t(X(v) + 13, y + 4, f"{v:.4f}")]
+              f'<line x1="{X(lo):.1f}" x2="{X(v):.1f}" y1="{y}" y2="{y}" stroke="{BLUE}" stroke-width="2" opacity=".35"/>',
+              f'<circle cx="{X(v):.1f}" cy="{y}" r="6" fill="{BLUE}"/>', t(X(v) + 13, y + 4, f"{v:.4f}")]
     return svg(W, H, "Модели проекта на полном val", B)
 
 

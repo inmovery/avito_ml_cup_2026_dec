@@ -5,7 +5,7 @@ write: скоры → разрыв float32-ничьих внутри ленты 
        минимум до nextafter предыдущего) → join к sample_submission по (feed_id, item_id) с
        сохранением порядка строк sample → проверки (конечность, 2 904 806 строк, нет дублей, 0 ничьих)
        → parquet (feed_id int32, item_id int32, score float32, zstd).
-       --mode rank пишет вместо скора ранг внутри ленты (0 = худший), как старый пакет.
+       --mode rank пишет вместо скора ранг внутри ленты (0 = худший).
 gate:  печатает число строк, NaN/inf, дубли ключей, ничьи внутри лент, и, если дан --ref,
        корреляцию с эталонным сабмитом (Pearson по всем строкам, средний Spearman внутри ленты,
        доля лент с тем же топ-1).
@@ -73,7 +73,7 @@ def break_ties(layout: Layout, score: np.ndarray, seed: int = TIE_SEED) -> np.nd
 
 
 def within_feed_rank(layout: Layout, score: np.ndarray, seed: int = TIE_SEED) -> np.ndarray:
-    """Ранг внутри ленты, 0 = худший, ничьи — по фиксированному случайному ключу (как старый пакет)."""
+    """Ранг внутри ленты, 0 = худший, ничьи — по фиксированному случайному ключу."""
     s = np.asarray(score, np.float64)
     key = np.random.default_rng(seed).random(len(s))
     order = np.lexsort((key, s, layout.feed_of_row))

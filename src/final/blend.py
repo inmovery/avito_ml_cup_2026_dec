@@ -9,7 +9,7 @@ w_base = 1 - Σ w_f ≥ 1 - max_other (симплекс). Для каждой т
            OOF-вектор NDCG по всем лентам;
 * final:   argmax на всём val (это и есть веса для test; его in-sample Δ оптимистичен, не для решения).
 
-Всё сравнивается с базой (base, по умолчанию старый пул ``oldrecipe``): парный Δ по лентам, SE,
+Всё сравнивается с базой (``[blend].base``, обязательный параметр): парный Δ по лентам, SE,
 z' = Δ / sqrt(SE² + 0.00096²). Правило принятия: held-out Δ > 0 в обоих направлениях halves И
 OOF Δ(cv5) > 0 (и z'(cv5) ≥ [blend].min_zprime, по умолчанию 0); иначе финальный пул = база.
 
@@ -132,7 +132,7 @@ def run(cfg: dict, root: Path, log=print) -> dict:
     out_dir = R(cfg.get("out_dir", "data/final"))
     memmap = R(cfg.get("data", {}).get("memmap", "data/memmap"))
     bc = cfg.get("blend", {})
-    base = bc.get("base", "oldrecipe")
+    base = bc["base"]
     pool_dir = out_dir / "pools"
     families = bc.get("families") or discover_families(pool_dir, base)
     if families[0] != base:

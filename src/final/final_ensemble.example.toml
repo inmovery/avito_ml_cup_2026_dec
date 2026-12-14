@@ -1,77 +1,37 @@
 # Пример конфигурации финального ансамбля. Скопируйте в src/final/final_ensemble.toml и впишите пути.
 # Относительные пути считаются от root (по умолчанию — текущий каталог запуска, т.е. корень avito_v2).
 
-# root = "/root/avito_v2"
+# root = "/path/to/avito_v2"
 out_dir = "data/final"
 
 [data]
-memmap = "data/memmap"                         # val/ test/ val_meta.npz в порядке v2
+memmap = "data/memmap"                         # val/ test/ val_meta.npz
 sample_submission = "sample_submission.parquet"
 
 # ------------------------------------------------------------------------------------------------
-# Старый рецепт (порядок строк пакета). Имена файлов как у пакета avito_ranker:
-#   nn_<member>_<finetune_tag>_val_oof.npy, nn_<member>_<finetune_tag>_test.npy,
-#   nn_<member>_trainonly_val.npy,           nn_<member>_trainonly_test.npy
-[oldrecipe]
-dir = "/root/w/repo/outputs/predictions"
-finetune_tag = "n2cpv3s3"
-pkg2v2_val = "/root/w/rowmap/pkg2v2_val.npy"    # int64, для каждой строки пакета — её строка v2
-pkg2v2_test = "/root/w/rowmap/pkg2v2_test.npy"
-full_view = [
-    "w5_fd10_kd05w192_s951", "w5_fd10_kd05w192_s952", "w5_fd10_kd05w192_s953", "w5_fd10_kd05w192_s954",
-    "w5_fd10_kd05w192_s955", "w5_fd10_kd05w192_s956", "w5_fd10_kd05w192_s957", "w5_fd10_kd05w192_s958",
-    "w5_fd10_kd05t25w192_s951", "w5_fd10_kd05t25w192_s952", "w5_fd10_kd05t25w192_s953", "w5_fd10_kd05t25w192_s954",
-    "w5_fd10_kd05t25w192_s955", "w5_fd10_kd05t25w192_s956", "w5_fd10_kd05t25w192_s957", "w5_fd10_kd05t25w192_s958",
-]
-popularity_light = [
-    "abl_fd10_pop1kd05w192_s951", "abl_fd10_pop1kd05w192_s952", "abl_fd10_pop1kd05w192_s953", "abl_fd10_pop1kd05w192_s954",
-]
-popularity_light_weight = 0.2      # ленты >= short_feed_below кандидатов
-popularity_light_short = 0.4       # ленты короче
-short_feed_below = 50
-finetuned_branch = 0.5             # final = 0.5 z(ft) + 0.5 z(to)
-# Группы, которые надо влить в full-view пул базы (а не держать отдельным семейством):
-fold_into_full_view = []
-
-# Необязательная сверка с сохранёнными пулами пакета (порядок пакета): печатает число побитовых совпадений.
-# [oldrecipe.check_pools]
-# finetuned_val = "/root/w/repo/outputs/predictions/ens_FD16P20_m04_02kd_ft_val.npy"
-# train_only_val = "/root/w/repo/outputs/predictions/ens_FD16P20_m04_02kd_to_val.npy"
-
-# Дополнительные группы студентов старого рецепта: каждая станет семейством old_<имя>
-# (mean z по участникам в ветке, затем 0.5 z(ft) + 0.5 z(to)). Можно задать свой dir / finetune_tag /
-# branches = ["train_only"] если fine-tune нет.
-[oldrecipe.groups.v2plus]
-members = ["v2p_fd10_kd05w192_s951", "v2p_fd10_kd05w192_s952"]
-# dir = "/root/w/repo/outputs/runs/predictions"
-
-[oldrecipe.groups.gen2]
-members = ["g2_fd10_kd05w192_s951", "g2_fd10_kd05w192_s952"]
-
-# ------------------------------------------------------------------------------------------------
-# Прочие семейства: order = "v2" (по умолчанию) или "package"; по одному файлу на участника.
-[families.tC]
-val = ["data/oldrecipe/predictions/tC_s951_val.npy", "data/oldrecipe/predictions/tC_s952_val.npy"]
-test = ["data/oldrecipe/predictions/tC_s951_test.npy", "data/oldrecipe/predictions/tC_s952_test.npy"]
-
+# Семейства: по одному файлу на участника (сид или библиотеку), порядок строк memmap.
 [families.tB]
-val = ["data/oldrecipe/predictions/tB_s951_val.npy"]
-test = ["data/oldrecipe/predictions/tB_s951_test.npy"]
+val = ["data/tB/val_pred_s951.npy"]
+test = ["data/tB/test_pred_s951.npy"]
+
+[families.tC]
+val = ["data/tC/val_pred_s951.npy"]
+test = ["data/tC/test_pred_s951.npy"]
 
 [families.tD]
-val = ["data/tD/xgb_val.npy", "data/tD/cat_val.npy", "data/tD/lgb_val.npy"]
-test = ["data/tD/xgb_test.npy", "data/tD/cat_test.npy", "data/tD/lgb_test.npy"]
+val = ["data/tD/val_pred_xgb_s951.npy", "data/tD/val_pred_cb_s951.npy", "data/tD/val_pred_lgb_s951.npy"]
+test = ["data/tD/test_pred_xgb_s951.npy", "data/tD/test_pred_cb_s951.npy", "data/tD/test_pred_lgb_s951.npy"]
 
 # ------------------------------------------------------------------------------------------------
 [blend]
-base = "oldrecipe"
-# families = ["oldrecipe", "old_v2plus", "old_gen2", "tC", "tB", "tD"]   # по умолчанию: все пулы в out_dir/pools
+base = "tD"
+# families = ["tB", "tC", "tD"]   # по умолчанию: все пулы в out_dir/pools
 grid = [0.0, 0.05, 0.1, 0.2, 0.3, 0.5]
 max_other = 0.7          # Σ весов не-базовых семейств (вес базы >= 0.3)
 n_folds = 5
 seed = 0
 min_zprime = 0.0         # строже: 1.0 (Δ должен превышать модельный шум 0.00096)
-# force_weights = { oldrecipe = 0.6, tC = 0.2, tD = 0.2 }   # ручное переопределение (после чтения отчёта)
+# force_weights = { tD = 0.5, tC = 0.4, tB = 0.1 }   # ручное переопределение (после чтения отчёта)
 
 [branches]
 enabled = ["stacker", "gate", "mmr", "rerank"]

@@ -1,4 +1,4 @@
-"""sigsearch.build · выборка, база avito_v2, сигналы avito_cup_new и новые семейства-гипотезы.
+"""sigsearch.build · выборка, база avito_v2, ранее собранные сигналы и новые семейства-гипотезы.
 
 Запуск из корня репозитория на поде:  python -m src.sigsearch.build --stage all
 
@@ -161,7 +161,7 @@ def stage_group_c(parts: Dict[str, Part]) -> None:
     log("group C done")
 
 
-# ----------------------------------------------------------------------------- 3. сигналы avito_cup_new (x9, 70 колонок)
+# ----------------------------------------------------------------------------- 3. ранее собранные сигналы (x9, 70 колонок)
 def old_groups(names: List[str]) -> Dict[str, List[int]]:
     g: Dict[str, List[int]] = {"old_a3": [], "old_elsa": [], "old_recon": [], "old_posclone": [], "old_cv": [],
                                "old_hist": [], "old_ctx_nd": [], "old_ctx_comp": [], "old_pre2": [], "old_xp": []}
@@ -576,7 +576,7 @@ def fam_misc(parts: Dict[str, Part]) -> None:
 
 def fam_luo(parts: Dict[str, Part]) -> None:
     """Пересборка старых it_hist_*_luo: число пользователей (все сплиты), у которых объявление есть в истории,
-    без своего пользователя; всего и по типам событий 1..4. Некаузально (как у старого проекта)."""
+    без своего пользователя; всего и по типам событий 1..4. Некаузально (как у прежнего кода)."""
     if all(have(nm, "re_luo") for nm in parts):
         return
     B = np.int64(1) << 33

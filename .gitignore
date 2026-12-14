@@ -1,6 +1,6 @@
 # Данные соревнования, предсказания и модели
 /data/
-/submissions/*.parquet
+/submissions/
 /sample_submission.parquet
 *.npy
 *.npz

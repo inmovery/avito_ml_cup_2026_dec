@@ -12,7 +12,7 @@ from pathlib import Path
 
 import numpy as np
 
-try:  # numba даёт побитово тот же z-кернел, что в старом пакете avito_ranker
+try:
     import numba as nb
 
     HAVE_NUMBA = True
@@ -80,40 +80,14 @@ def load_layout(split_dir: str | Path) -> Layout:
 
 
 # ----------------------------------------------------------------------------------------- z-score
-if HAVE_NUMBA:
-
-    @nb.njit(parallel=True, cache=True)
-    def _feed_rank_z(offsets, sizes, x):  # pragma: no cover - копия кернела avito_ranker.ensemble.zscore
-        out = np.empty((len(x), 2), np.float32)
-        for f in nb.prange(len(sizes)):
-            o, m = offsets[f], sizes[f]
-            v = x[o:o + m]
-            r = np.argsort(np.argsort(v))
-            mu = v.mean()
-            sd = v.std() + 1e-9
-            for k in range(m):
-                out[o + k, 0] = r[k] / (m - 1) if m > 1 else 0.5
-                out[o + k, 1] = (v[k] - mu) / sd
-        return out
-
-
-def feed_zscore(layout: Layout, x: np.ndarray, exact: bool = True) -> np.ndarray:
-    """z = (x - mean) / (std + 1e-9) внутри ленты, float32.
-
-    exact=True и есть numba → тот же float32-кернел, что у старого пакета (побитовое совпадение
-    пулов). Иначе векторный numpy в float64 (отличия ~1e-7, порядок почти-ничьих может сдвинуться).
-    """
-    x = np.ascontiguousarray(np.asarray(x, np.float32))
+def feed_zscore(layout: Layout, x: np.ndarray) -> np.ndarray:
+    """z = (x - mean) / (std + 1e-9) внутри ленты, float32; счёт в float64."""
+    x = np.asarray(x, np.float64)
     if len(x) != layout.n_rows:
         raise ValueError(f"{len(x)} scores for a layout of {layout.n_rows} rows")
-    if exact and HAVE_NUMBA:
-        return _feed_rank_z(layout.offsets, layout.sizes, x)[:, 1]
-    x64 = x.astype(np.float64)
-    sizes = np.maximum(layout.sizes, 1)
-    mu = layout.feed_sum(x64) / sizes
-    var = layout.feed_sum(x64 * x64) / sizes - mu * mu
-    sd = np.sqrt(np.maximum(var, 0.0)) + 1e-9
-    return ((x64 - np.repeat(mu, layout.sizes)) / np.repeat(sd, layout.sizes)).astype(np.float32)
+    dev = x - np.repeat(layout.feed_mean(x), layout.sizes)
+    sd = np.sqrt(layout.feed_mean(dev * dev)) + 1e-9
+    return (dev / np.repeat(sd, layout.sizes)).astype(np.float32)
 
 
 # ----------------------------------------------------------------------------------------- NDCG

@@ -7,7 +7,7 @@
      X = p (предыдущая лента), f (сама лента), g (следующая). Без утечки: N_p ≈ N_f < N_g.
      С утечкой: N_f заметно > N_p и N_f ≈ N_g.
   3) Использование на val: cos(u_f, cand), cos(u_p, cand), их разность и cos(u_f - u_p, cand) как добавка
-     к якорю старого проекта (вес по early -> проверка на late и наоборот).
+     к опорному ансамблю (вес по early -> проверка на late и наоборот).
   4) Совпадают ли таблицы item_emb разных сплитов для одного item_id.
 """
 from __future__ import annotations
@@ -160,7 +160,7 @@ def main():
     R["train_pfg"] = res2
     log("train p/f/g", json.dumps(res2))
 
-    # ---------- 3) val: признаки на основе user_emb поверх якоря
+    # ---------- 3) val: признаки на основе user_emb поверх опорного ансамбля
     V = load_split(MM, "val")
     vip = V["feed_indptr"]
     yv = V["target"].astype(np.float64)

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """W3U · Инкрементальные проверки: линейная добавка признака к базе (вес подбирается на раннем val,
-проверяется на позднем и наоборот), бленды старого якоря с v2, покрытие "будущих" сигналов на test,
+проверяется на позднем и наоборот), бленды опорного ансамбля с v2, покрытие "будущих" сигналов на test,
 регуляризованный стекер. Читает feat_val.npz / feat_test_BC.npz из unlocked_checks.py."""
 from __future__ import annotations
 
@@ -41,8 +41,8 @@ def main():
     o = np.argsort(okeys)
     p = np.searchsorted(okeys[o], vk)
     assert np.array_equal(okeys[o][p], vk)
-    old_dir = f"{_OLD}/r395/stage10/members10"
-    osc = np.load(f"{old_dir}/anchor_s8_m2_fdxB_l04_val.npy")[np.asarray(rm["canonical_row_idx"], np.int64)]
+    old_dir = f"{_OLD}/reference/members"
+    osc = np.load(f"{old_dir}/anchor_val.npy")[np.asarray(rm["canonical_row_idx"], np.int64)]
     Z = {"old": feed_z(osc[o][p], ip)}
     for m in ("hstu", "sasrec", "tt", "ease", "lgcn"):
         a = np.load(f"{old_dir}/nn_pt_{m}_trainonly_val.npy")[np.asarray(rm["canonical_row_idx"], np.int64)]

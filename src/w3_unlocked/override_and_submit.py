@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""W3U · (1) fresh_lf поверх старого якоря (линейная добавка, вес по early -> late);
-(2) жёсткий оверрайд "будущих" кликов того же пользователя (fu_new_any) поверх якоря на val;
-(3) сборка сабмита: якорь s8_m2_fdxB_l04 (test) + оверрайд, строгий join к sample_submission, 0 ничьих."""
+"""W3U · (1) fresh_lf поверх опорного ансамбля (линейная добавка, вес по early -> late);
+(2) жёсткий оверрайд "будущих" кликов того же пользователя (fu_new_any) поверх опорного ансамбля на val;
+(3) сборка сабмита: опорный ансамбль (test) + оверрайд, строгий join к sample_submission, 0 ничьих."""
 from __future__ import annotations
 
 import json
@@ -20,7 +20,7 @@ _OLD = _os.environ.get("OLD_ROOT", "/workspace")
 ROOT = _ROOT
 MM = f"{ROOT}/memmap"
 OUT = f"{ROOT}/w3u"
-OLD = f"{_OLD}/r395/stage10/members10"
+OLD = f"{_OLD}/reference/members"
 GRID = [-0.5, -0.25, -0.1, -0.05, 0.0, 0.05, 0.1, 0.25, 0.5]
 
 
@@ -32,7 +32,7 @@ def join_old(split, S):
     o = np.argsort(okeys)
     p = np.searchsorted(okeys[o], sk)
     assert np.array_equal(okeys[o][p], sk)
-    a = np.load(f"{OLD}/anchor_s8_m2_fdxB_l04_{split}.npy")[np.asarray(rm["canonical_row_idx"], np.int64)]
+    a = np.load(f"{OLD}/anchor_{split}.npy")[np.asarray(rm["canonical_row_idx"], np.int64)]
     return a[o][p]
 
 

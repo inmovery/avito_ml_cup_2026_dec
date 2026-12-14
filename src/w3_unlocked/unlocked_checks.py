@@ -7,7 +7,7 @@
   D  — target encoding по меткам: train (item, user x cat, user x item) и val cross-time (early <-> late);
   E  — проверки утечек порядка (сырой индекс в ленте, emb_idx, item_id, порядок sample_submission на test);
   F  — стекер LightGBM lambdarank: учим на раннем val -> проверяем на позднем (time-forward, как Public -> Private)
-       и 5-fold user-CV на полном val; база сравнения — бленд W1 и якорь старого проекта s8_m2_fdxB_l04.
+       и 5-fold user-CV на полном val; база сравнения — бленд W1 и опорный ансамбль.
 
 Будущее берётся только внутри своего сплита (val для val, test для test), чтобы проверка на val повторяла
 условия test: ранние ленты ~ Public (много будущего), поздние ~ Private (мало будущего).
@@ -405,7 +405,7 @@ def main():
     _root = os.environ.get("AVITO_ROOT", str(Path(__file__).resolve().parents[2] / "data"))
     _old = os.environ.get("OLD_ROOT", "/workspace")
     ap.add_argument("--root", default=_root)
-    ap.add_argument("--old", default=f"{_old}/r395/stage10/members10")
+    ap.add_argument("--old", default=f"{_old}/reference/members")
     ap.add_argument("--canon", default=f"{_old}/canonical")
     ap.add_argument("--out", default=f"{_root}/w3u")
     ap.add_argument("--skip-train-te", action="store_true")
@@ -435,7 +435,7 @@ def main():
     try:
         import pyarrow.parquet as pq
         rm = pq.read_table(os.path.join(args.canon, "val_rowmap.parquet")).to_pydict()
-        old = np.load(os.path.join(args.old, "anchor_s8_m2_fdxB_l04_val.npy"))
+        old = np.load(os.path.join(args.old, "anchor_val.npy"))
         okeys = (np.asarray(rm["feed_id"], np.int64) << 31) | np.asarray(rm["item_id"], np.int64)
         osc = old[np.asarray(rm["canonical_row_idx"], np.int64)]
         vk = (V["feed_id"][V["row_feed"]].astype(np.int64) << 31) | V["cand_item_id"].astype(np.int64)

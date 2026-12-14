@@ -15,7 +15,7 @@ from src.final.common import Layout
 
 
 def _split(rng, n_feeds, n_users, emb_items, dim):
-    sizes = rng.integers(3, 140, n_feeds)  # около трети лент короче 50 (правило 0.4 / 0.2)
+    sizes = rng.integers(3, 140, n_feeds)  # длины разные, как в данных
     L = Layout.from_sizes(sizes)
     n = L.n_rows
     users = rng.integers(1, n_users, n_feeds)
@@ -32,7 +32,7 @@ def _split(rng, n_feeds, n_users, emb_items, dim):
                    cand_f1_f5=f15), rel
 
 
-def make(out: str | Path, n_val=500, n_test=700, seed=0, members_full=4, members_light=2) -> Path:
+def make(out: str | Path, n_val=500, n_test=700, seed=0) -> Path:
     """Создаёт синтетику и config.toml; возвращает путь к config.toml."""
     out = Path(out)
     rng = np.random.default_rng(seed)
@@ -48,10 +48,6 @@ def make(out: str | Path, n_val=500, n_test=700, seed=0, members_full=4, members
         for k, v in arrs.items():
             np.save(d / f"{k}.npy", v)
         np.save(d / "item_emb_fp16.npy", emb)
-        # порядок пакета: ленты переставлены, строки в ленте тоже
-        perm_f = rng.permutation(L.n_feeds)
-        pkg2v2 = np.concatenate([L.indptr[f] + rng.permutation(L.sizes[f]) for f in perm_f]).astype(np.int64)
-        np.save(out / f"pkg2v2_{split}.npy", pkg2v2)
         if split == "val":
             p = 1 / (1 + np.exp(-(2.0 * rel - 3.0)))
             y = (rng.random(L.n_rows) < p).astype(np.int8)
@@ -59,28 +55,18 @@ def make(out: str | Path, n_val=500, n_test=700, seed=0, members_full=4, members
             early = np.zeros(L.n_feeds, bool)
             early[: L.n_feeds // 2] = True
             np.savez(out / "memmap" / "val_meta.npz", early_mask=early, is_w4=rng.random(L.n_feeds) < 0.3)
-        pre[split] = (L, rel, pkg2v2)
+        pre[split] = (L, rel)
     pd_ = out / "preds"
     pd_.mkdir(exist_ok=True)
-    names_f = [f"fv_s{i}" for i in range(members_full)]
-    names_l = [f"pl_s{i}" for i in range(members_light)]
-    names_g = [f"g2_s{i}" for i in range(2)]
-    for split, (L, rel, pkg2v2) in pre.items():
-        for nm in names_f + names_l + names_g:
-            for br, tag in (("ft", "tagA"), ("to", None)):
-                x_v2 = rel + rng.normal(scale=1.2, size=L.n_rows).astype(np.float32)
-                x_pkg = x_v2[pkg2v2].astype(np.float32)
-                fn = (f"nn_{nm}_tagA_val_oof.npy" if split == "val" else f"nn_{nm}_tagA_test.npy") if br == "ft" \
-                    else f"nn_{nm}_trainonly_{split}.npy"
-                np.save(pd_ / fn, x_pkg)
-        for fam, k, scale in (("tC", 2, 1.5), ("tD", 3, 1.8)):
+    for split, (L, rel) in pre.items():
+        for fam, k, scale in (("tB", 1, 1.8), ("tC", 2, 1.4), ("tD", 3, 1.2)):
             for s in range(k):
                 x = rel + rng.normal(scale=scale, size=L.n_rows).astype(np.float32)
                 if fam == "tD":
                     x = np.round(x, 1)  # квантованные скоры GBDT -> ничьи
                 np.save(pd_ / f"{fam}_{s}_{split}.npy", x.astype(np.float32))
     # sample submission: тестовые ключи в перемешанном порядке
-    L, _, _ = pre["test"]
+    L, _ = pre["test"]
     td = out / "memmap" / "test"
     fid = np.load(td / "feed_id.npy")[L.feed_of_row]
     iid = np.load(td / "cand_item_id.npy")
@@ -99,20 +85,9 @@ out_dir = "final"
 memmap = "memmap"
 sample_submission = "sample_submission.parquet"
 
-[oldrecipe]
-dir = "preds"
-finetune_tag = "tagA"
-pkg2v2_val = "pkg2v2_val.npy"
-pkg2v2_test = "pkg2v2_test.npy"
-full_view = {q(names_f)}
-popularity_light = {q(names_l)}
-popularity_light_weight = 0.2
-popularity_light_short = 0.4
-short_feed_below = 50
-finetuned_branch = 0.5
-
-[oldrecipe.groups.gen2]
-members = {q(names_g)}
+[families.tB]
+val = {fam_files("tB", 1, "val")}
+test = {fam_files("tB", 1, "test")}
 
 [families.tC]
 val = {fam_files("tC", 2, "val")}
@@ -123,7 +98,7 @@ val = {fam_files("tD", 3, "val")}
 test = {fam_files("tD", 3, "test")}
 
 [blend]
-base = "oldrecipe"
+base = "tD"
 grid = [0.0, 0.1, 0.2, 0.3, 0.5]
 max_other = 0.7
 

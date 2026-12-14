@@ -18,7 +18,7 @@ from typing import Dict, Optional, Tuple
 import numpy as np
 from numba import njit, prange
 
-# Пути: данные проекта — AVITO_ROOT (по умолчанию <репозиторий>/data); артефакты старого проекта — OLD_ROOT
+# Пути: данные проекта — AVITO_ROOT (по умолчанию <репозиторий>/data); артефакты прежнего кода — OLD_ROOT
 # (на томе RunPod это /workspace; на других машинах их нет, и стенд их пропускает).
 REPO = Path(__file__).resolve().parents[2]
 ROOT = Path(os.environ.get("AVITO_ROOT", str(REPO / "data")))
@@ -28,7 +28,7 @@ OLD_X9 = Path(os.environ.get("OLD_X9", str(OLD_ROOT / "feat9/full/x9")))
 OLD_PREP = Path(os.environ.get("OLD_PREP", str(OLD_ROOT / "prep")))
 PRANDOM = Path(os.environ.get("PRANDOM", str(OLD_ROOT / "feat/train_prandom.npy")))
 OLD_CANON = OLD_ROOT / "canonical"
-OLD_MEMBERS = OLD_ROOT / "r395/stage10/members10"
+OLD_MEMBERS = OLD_ROOT / "reference/members"
 CACHE = Path(os.environ.get("SIG_CACHE", "/root/sig"))
 OUT = ROOT / "sig"
 T0 = time.time()
@@ -217,7 +217,7 @@ class Part:
         return self._c[k]
 
     def rowfile(self, path: Path) -> np.ndarray:
-        """Построчный файл в порядке строк сплита (fresh_lf, x9 старого проекта и т.п.)."""
+        """Построчный файл в порядке строк сплита (fresh_lf, x9 прежнего кода и т.п.)."""
         return gather_blocks(path, self._cs, self._cl)
 
     @property
