@@ -1,0 +1,18 @@
+[     0.7s] {'train': (737512, 55779253), 'hold': (21218, 3349690), 'val': (14423, 1389971), 'test': (28595, 2904806)}
+[    46.1s] item embeddings loaded
+[   200.5s] base A+B train: (55779253, 74)
+[   235.2s] fresh_lf train
+[   276.6s] local18 train
+[   349.0s] userprev train: has_prev=0.275
+Traceback (most recent call last):
+  File "/usr/lib/python3.10/runpy.py", line 196, in _run_module_as_main
+    return _run_code(code, main_globals, None,
+  File "/usr/lib/python3.10/runpy.py", line 86, in _run_code
+    exec(code, run_globals)
+  File "/data/avito_v2/src/sigsearch/build.py", line 951, in <module>
+    main()
+  File "/data/avito_v2/src/sigsearch/build.py", line 926, in main
+    fam_gpu_hist(parts, embs)
+  File "/data/avito_v2/src/sigsearch/build.py", line 630, in fam_gpu_hist
+    E = torch.from_numpy(np.ascontiguousarray(emb)).to(dev)
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 19.45 GiB. GPU 0 has a total capacity of 39.49 GiB of which 19.01 GiB is free. Process 420870 has 20.07 GiB memory in use. Including non-PyTorch memory, this process has 414.00 MiB memory in use. Of the allocated memory 0 bytes is allocated by PyTorch, and 0 bytes is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)

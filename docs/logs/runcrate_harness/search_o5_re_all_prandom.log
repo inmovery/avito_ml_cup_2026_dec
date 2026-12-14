@@ -1,0 +1,8 @@
+/usr/lib/python3/dist-packages/scipy/__init__.py:146: UserWarning: A NumPy version >=1.17.3 and <1.25.0 is required for this version of SciPy (detected version 1.26.4
+  warnings.warn(f"A NumPy version >={np_minversion} and <{np_maxversion}"
+[    13.3s] data: 188 cols in 12 groups; train=11,649,831, hold=1,945,571, val=1,389,971, val_stale=1,389,971; stale groups=[]
+[    66.9s] DMatrix ready; checkpoints=[160, 220, 280, 340, 400]
+[    66.9s] BASE {"val": 0.36941800250904766, "early": 0.3685618497714741, "late": 0.3703566595002564, "hold": 0.3937199821810886, "k": 160, "ckpt_means": {"160": {"val": 0.36941800250904766, "val_stale": 0.36941800250904766, "hold": 0.3937199821810886}, "220": {"val": 0.3683162519803239, "val_stale": 0.3683162519803239, "hold": 0.3934995876550996}, "280": {"val": 0.36780264760534326, "val_stale": 0.36780264760534
+[   469.3s] arm re_all_prandom: feats=188 k=400 val=0.37532 stale=0.37532 hold=0.40235
+[   469.3s] SCREEN | re_all_prandom | 188 | +0.00591 (+6.2) z'=+4.4 | +0.00580 | +0.00602 | +0.00591 (+6.2) | +0.00863 (+10.8) | -0.00032 | PASS |
+[   469.3s] SCREEN-ONLY DONE

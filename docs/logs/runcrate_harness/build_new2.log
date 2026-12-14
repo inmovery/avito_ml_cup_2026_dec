@@ -1,0 +1,21 @@
+[     0.2s] {'train': (150000, 11649831), 'hold': (25000, 1945571), 'val': (14423, 1389971), 'test': (28595, 2904806)}
+[     6.4s] cattrans corpus train: seqs=2,566,708 events=453,292,301
+[     6.5s] cattrans corpus val: seqs=14,306 events=2,474,217
+[     6.5s] cattrans corpus test: seqs=28,487 events=4,949,894
+[    19.4s] n_cattrans train: nan=0.012
+[    20.5s] n_cattrans hold: nan=0.011
+[    21.2s] n_cattrans val: nan=0.014
+[    22.5s] n_cattrans test: nan=0.009
+[    95.7s] item f table: train done
+[   102.3s] item f table: val done
+[   108.8s] item f table: test done
+[   115.6s] item f table: NI=111,319,564 items with impressions=40,439,733
+[   121.8s] n_fdev train: (11649831, 7) nan=0.000
+[   122.8s] n_fdev hold: (1945571, 7) nan=0.000
+[   123.4s] n_fdev val: (1389971, 7) nan=0.000
+[   124.6s] n_fdev test: (2904806, 7) nan=0.000
+[   132.3s] n_ftaste train: nan=0.018
+[   133.4s] n_ftaste hold: nan=0.017
+[   134.0s] n_ftaste val: nan=0.019
+[   135.3s] n_ftaste test: nan=0.015
+[   135.3s] NEW2 DONE

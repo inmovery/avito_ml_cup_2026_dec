@@ -1,0 +1,55 @@
+[     0.2s] PRANDOM missing: hold = random feeds of rank days
+[     0.2s] sample: rank=150,000 hold=25,000 pool=14,423 | rank_days=[20713, 20714, 20715] early=[20702, 20703, 20704, 20705, 20706, 20707, 20708, 20709] late=[20706, 20707, 20708, 20709, 20710, 20713, 20714, 20715]
+[     1.0s] {'train': (150000, 11649831), 'hold': (25000, 1945571), 'val': (14423, 1389971), 'test': (28595, 2904806)}
+[    15.2s] item embeddings loaded
+[    74.9s] base A+B train: (11649831, 74)
+[    79.0s] fresh_lf train
+[    83.2s] exposure model fitted
+[    89.9s] base A+B hold: (1945571, 74)
+[    90.6s] fresh_lf hold
+[    93.6s] base A+B val: (1389971, 74)
+[    94.1s] fresh_lf val
+[    99.2s] base A+B test: (2904806, 74)
+[   100.1s] fresh_lf test
+[   131.3s] local18 train
+[   132.2s] local18 hold
+[   132.6s] local18 val
+[   133.6s] local18 test
+[   166.2s] userprev train: has_prev=0.274
+[   171.1s] userprev hold: has_prev=0.275
+[   174.5s] userprev val: has_prev=0.305
+[   181.7s] userprev test: has_prev=0.294
+[   190.0s] kmeans k=1024 done; train cluster sizes: median=76267
+[   209.5s] kmeans k=16384 done; train cluster sizes: median=4753
+[   356.9s]   gpu_hist train: 50000/150000
+[   468.5s]   gpu_hist train: 100000/150000
+[   571.1s] gpu_hist train
+[   624.6s] gpu_hist hold
+[   654.3s] gpu_hist val
+[   713.0s] gpu_hist test
+[   729.1s] TrainFull loaded: rows=246,745,836 hist=583,586,378 NI=111,319,576
+[   773.8s] item tables [early] built: feeds=2147806 mu=0.0984
+[   874.4s] cluster tables [early] built
+[   887.1s] itemlag+cluster train: warm_share=0.571
+[   889.5s] itemlag+cluster hold: warm_share=0.573
+[   890.7s] itemlag+cluster val_stale: warm_share=0.476
+[   933.5s] item tables [late] built: feeds=2000134 mu=0.0994
+[  1030.8s] cluster tables [late] built
+[  1032.1s] itemlag+cluster val: warm_share=0.623
+[  1034.7s] itemlag+cluster test: warm_share=0.504
+[  1036.6s] old x9 absent: skip
+[  1066.8s] freshpool train: pool_feeds=14423 nonzero_hist=0.133
+[  1071.7s] freshpool hold: pool_feeds=14423 nonzero_hist=0.134
+[  1075.3s] freshpool val: pool_feeds=14423 nonzero_hist=0.085
+[  1084.2s] freshpool test: pool_feeds=28595 nonzero_hist=0.140
+[  1087.2s] misc train
+[  1087.7s] misc hold
+[  1088.0s] misc val
+[  1088.7s] misc test
+[  1395.1s]   posclone fold 0
+[  1685.1s]   posclone fold 1
+[  2013.0s]   posclone fold 2
+[  2305.8s]   posclone fold 3
+[  2604.2s]   posclone fold 4
+[  3113.9s] posclone done; oof corr=0.647
+[  3114.4s] BUILD DONE {'v2_A': 45, 'v2_B': 29, 'v2_fresh': 45, 'new_local18': 18, 'new_userprev': 5, 're_srctype': 12, 're_comp': 6, 'new_itemlag': 11, 'new_cluster': 13, 'new_freshpool': 5, 'new_domain': 1, 'rec_pos': 2, 'placebo_noise': 8, 're_posclone': 2}

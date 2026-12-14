@@ -1,0 +1,51 @@
+[     0.2s] {'train': (150000, 11649831), 'hold': (21218, 3349690), 'val': (14423, 1389971), 'test': (28595, 2904806)}
+[    14.7s] item embeddings loaded
+[    20.3s] base A+B hold: (3349690, 74)
+[    21.4s] fresh_lf hold
+[    23.6s] local18 hold
+[    29.1s] userprev hold: has_prev=0.269
+[    76.9s] gpu_hist hold
+[    84.5s] TrainFull loaded: rows=246,745,836 hist=583,586,378 NI=111,319,576
+[   111.7s] item tables [early] built: feeds=2147806 mu=0.0984
+[   168.1s] cluster tables [early] built
+[   170.3s] itemlag+cluster hold: warm_share=0.580
+[   170.5s] old x9 absent: skip
+[   178.4s] freshpool hold: pool_feeds=14423 nonzero_hist=0.085
+[   189.5s] group C done
+[   190.4s] misc hold
+[   311.5s] luo keys train
+[   312.0s] luo keys val
+[   312.8s] luo keys test
+[   504.8s] luo train
+[   548.9s] luo hold
+[   567.4s] luo val
+[   605.8s] luo test
+[   900.3s]   posclone fold 0
+[  1187.9s]   posclone fold 1
+[  1477.5s]   posclone fold 2
+[  1762.2s]   posclone fold 3
+[  2060.0s]   posclone fold 4
+[  2617.3s] posclone done; oof corr=0.647
+[  2692.5s] covis corpus train: seqs=2,399,337 events=422,534,979 pairs=123,235,146
+[  2693.0s] covis corpus val: seqs=0 events=0 pairs=0
+[  2693.3s] covis corpus test: seqs=0 events=0 pairs=0
+[  2703.7s] covis pairs unique=80,860,839
+[  2730.6s] covis train: nonzero=0.061
+[  2736.4s] covis hold: nonzero=0.021
+[  2739.2s] covis val: nonzero=0.015
+[  2744.7s] covis test: nonzero=0.012
+[  2757.9s] encoder hold: coverage=0.977
+[  2758.8s] BUILD DONE {'v2_A': 45, 'v2_B': 29, 'v2_fresh': 45, 'new_local18': 18, 'new_userprev': 5, 're_srctype': 12, 're_comp': 6, 'new_itemlag': 11, 'new_cluster': 13, 'new_freshpool': 5, 'new_domain': 1, 'rec_pos': 2, 'placebo_noise': 8, 're_posclone': 2, 'n_cattrans': 6, 'n_fdev': 7, 'n_ftaste': 12, 'old_prandom': 1, 're_covis': 4, 're_encoder': 5, 're_luo': 6, 'rel_A': 20, 'rel_B': 58, 'v2_C': 15}
+[     5.8s] rel_B hold: (3349690, 58)
+[     5.8s] rel_A columns ['f1_feed_z', 'f3_minus_feed_max', 'f5', 'f4_div_f5', 'f5_feed_z', 'f1_minus_feed_max', 'f3_feed_z', 'cat_id', 'f1_mul_f5', 'f1_minus_cat_med']
+[     7.4s] rel_A hold: (3349690, 20)
+[     7.5s] REL DONE
+[     0.2s] {'train': (150000, 11649831), 'hold': (21218, 3349690), 'val': (14423, 1389971), 'test': (28595, 2904806)}
+[     5.8s] cattrans corpus train: seqs=2,566,708 events=453,292,301
+[     5.9s] cattrans corpus val: seqs=14,306 events=2,474,217
+[     5.9s] cattrans corpus test: seqs=28,487 events=4,949,894
+[    13.6s] n_cattrans hold: nan=0.023
+[    15.1s] n_fdev hold: (3349690, 7) nan=0.000
+[    17.8s] n_ftaste hold: nan=0.029
+[    17.8s] NEW2 DONE
+old_prandom hold 3349690

@@ -1,0 +1,42 @@
+# Данные соревнования, предсказания и модели
+/data/
+/submissions/*.parquet
+/sample_submission.parquet
+*.npy
+*.npz
+*.pt
+*.ubj
+*.cbm
+
+# Материалы организаторов: в архиве не было лицензии, ссылки на оригиналы в docs/reproduce.md
+/baseline/
+/task.md
+/data.md
+
+# Личные рабочие материалы и исходные версии отредактированных документов
+/private/
+
+# Результат демонстрации из README
+/tmp_synthetic/
+
+# Служебное
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Локальные файлы инструментов
+.claude/
+.claude.json
+CLAUDE.md
+CLAUDE.local.md
+.mcp.json
+.claudeignore
+AGENTS.md
+.codex/
+.cursor/

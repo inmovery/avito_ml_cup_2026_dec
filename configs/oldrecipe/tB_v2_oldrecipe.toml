@@ -1,0 +1,57 @@
+# T-B v2 (E2E history transformer + cross-attention + SetRank, 97.9M + wrapper) with the old winning recipe.
+# Entry point: python -m src.tB_e2e_trans.train_oldrecipe --recipe configs/oldrecipe/tB_v2_oldrecipe.toml ...
+
+family = "tB"
+name = "tB_v2_oldrecipe"
+
+[model]                      # kwargs of E2ESetRankTransformer: the wave-1 width
+d_model = 768
+n_heads = 12
+d_ff = 2048
+n_hist_layers = 4
+n_cross_layers = 3
+n_setrank_layers = 6
+dropout = 0.05
+
+[wrapper]
+domain_embedding = true
+position_head_hidden = 768   # LN, Linear(2304, 768), GELU, Linear(768, 1)
+extra_hidden = 1024
+
+[targets]
+teacher = ""
+teacher_weight = 0.5
+position_weight = 0.5
+position_weight_end = 0.1
+position_temperature = 10.0
+
+[schedule]
+epochs = 10
+learning_rate = 2e-3
+weight_decay = 0.02
+warmup_steps = 500
+cooldown_fraction = 0.2
+final_lr_fraction = 0.03
+exploration_probability = 0.02
+exploration_threshold = 0.5
+exploration_min_feed_size = 50
+grad_clip = 1.0
+ema_decay = 0.0
+keep = "last"
+
+[batches]
+max_candidates = 16384
+max_feeds = 256
+size_step = 16
+eval_max_candidates = 32768
+eval_max_feeds = 512
+num_workers = 10
+dense_stat_batches = 40
+
+[data]
+max_hist_len = 256
+
+[eval]
+eval_every = 10000
+eval_feeds = 0
+log_every = 500

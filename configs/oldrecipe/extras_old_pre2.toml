@@ -1,0 +1,40 @@
+# The 6 trajectory-encoder inputs of the old model_full.toml (not yet in the node's feature cache).
+
+[extra_dirs]
+old = "/root/w/repo/artifacts/feature_cache"
+
+[[extras]]
+name = "pre2_fe_z"
+dir = "old"
+scaling = "clip_5"
+
+[[extras]]
+name = "pre2_new_z"
+dir = "old"
+scaling = "clip_5"
+
+[[extras]]
+name = "pre2_fe_s"
+dir = "old"
+scaling = "clip_10"
+rank_and_z = true
+keep_raw = false
+
+[[extras]]
+name = "pre2_new_s"
+dir = "old"
+scaling = "clip_10"
+rank_and_z = true
+keep_raw = false
+
+[[extras]]
+name = "pre2_hmax32"
+dir = "old"
+scaling = "clip_10"
+rank_and_z = true
+keep_raw = false
+
+[[extras]]
+name = "pre2_fe"
+dir = "old"
+scaling = "presence"

@@ -1,0 +1,49 @@
+# The 28 stored inputs of the old model_full.toml that exist in the old feature cache
+# (<old>/<split>/<name>.npy, float32, flat row order = v2 order). Scalings as in the old recipe.
+# The 6 pre2_* inputs (trajectory encoder) are in extras_old_pre2.toml: add that file once they exist.
+# Override the root with --extra-dir old=/path/to/feature_cache.
+
+[extra_dirs]
+old = "/root/w/repo/artifacts/feature_cache"
+
+[[extras]]
+name = "seq_cv_invd20"
+dir = "old"
+scaling = "log_count"
+rank_and_z = true
+
+[[extras]]
+name = "seq_cv_pop"
+dir = "old"
+scaling = "log_count"
+
+[[extras]]
+name = "seq_cv_norm"
+dir = "old"
+scaling = "log_count"
+
+[[extras]]
+name = "it_hist_all_luo"
+dir = "old"
+scaling = "log_count"
+rank_and_z = true
+
+[[extras]]
+glob = "it_hist_et[1-4]_luo"
+dir = "old"
+scaling = "log_count"
+
+[[extras]]
+glob = "ctx_nd_*"           # 10 content-similarity neighbour inputs
+dir = "old"
+scaling = "clip_10"
+
+[[extras]]
+glob = "ctx_hn_*"           # 6 newest-history competition inputs
+dir = "old"
+scaling = "clip_10"
+
+[[extras]]
+glob = "ctx_hs_*"           # 4 softmax-share inputs
+dir = "old"
+scaling = "clip_10"

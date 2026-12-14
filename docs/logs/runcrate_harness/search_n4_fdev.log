@@ -1,0 +1,9 @@
+/usr/lib/python3/dist-packages/scipy/__init__.py:146: UserWarning: A NumPy version >=1.17.3 and <1.25.0 is required for this version of SciPy (detected version 1.26.4
+  warnings.warn(f"A NumPy version >={np_minversion} and <{np_maxversion}"
+[     8.7s] data: 141 cols in 5 groups; train=11,649,831, hold=1,945,571, val=1,389,971, val_stale=1,389,971; stale groups=[]
+[    29.1s] DMatrix ready; checkpoints=[160, 220, 280, 340, 400]
+[   360.4s] arm base_v2: feats=134 k=400 val=0.36802 stale=0.36802 hold=0.39429
+[   360.4s] BASE {"val": 0.3680222737767211, "early": 0.36686877968728365, "late": 0.3692869257994866, "hold": 0.3942932023572737, "k": 400, "ckpt_means": {"160": {"val": 0.36934100320715463, "val_stale": 0.36934100320715463, "hold": 0.3937252456931022}, "220": {"val": 0.3683798824520906, "val_stale": 0.3683798824520906, "hold": 0.3939688070424345}, "280": {"val": 0.36808094676085745, "val_stale": 0.36808094676085
+[   704.2s] arm n_fdev: feats=141 k=400 val=0.36885 stale=0.36885 hold=0.41056
+[   704.2s] SCREEN | n_fdev | 141 | +0.00083 (+0.9) z'=+0.6 | +0.00054 | +0.00114 | +0.00083 (+0.9) | +0.01627 (+17.3) | -0.00000 | no |
+[   704.2s] SCREEN-ONLY DONE

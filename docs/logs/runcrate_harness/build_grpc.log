@@ -1,0 +1,19 @@
+[     0.8s] {'train': (150000, 11649831), 'hold': (25000, 1945571), 'val': (14423, 1389971), 'test': (28595, 2904806)}
+[GroupC] Indexing unique items/cats/users across 3,151,208 feeds (246,745,836 rows)...
+[GroupC] Vocab built in 67.1s: items=38,950,205, cats=52, users=2,455,381, ui_pairs=234,621,758, uc_pairs=27,553,852
+  [GroupC] MSK day 1/14 (20702) | feeds=291,760 | cum_imp=23,755,568 | prior_exp=0.05000 | elapsed=82.4s
+  [GroupC] MSK day 2/14 (20703) | feeds=281,767 | cum_imp=46,008,810 | prior_exp=0.09639 | elapsed=89.9s
+  [GroupC] MSK day 3/14 (20704) | feeds=290,992 | cum_imp=68,962,968 | prior_exp=0.09637 | elapsed=96.4s
+  [GroupC] MSK day 4/14 (20705) | feeds=286,479 | cum_imp=91,002,103 | prior_exp=0.09655 | elapsed=103.9s
+  [GroupC] MSK day 5/14 (20706) | feeds=282,716 | cum_imp=112,404,298 | prior_exp=0.09700 | elapsed=110.0s
+  [GroupC] MSK day 6/14 (20707) | feeds=247,429 | cum_imp=131,595,439 | prior_exp=0.09743 | elapsed=115.1s
+  [GroupC] MSK day 7/14 (20708) | feeds=203,548 | cum_imp=147,596,381 | prior_exp=0.09761 | elapsed=120.2s
+  [GroupC] MSK day 8/14 (20709) | feeds=263,115 | cum_imp=168,613,808 | prior_exp=0.09774 | elapsed=127.3s
+  [GroupC] MSK day 9/14 (20710) | feeds=244,596 | cum_imp=187,610,278 | prior_exp=0.09769 | elapsed=131.8s
+  [GroupC] MSK day 10/14 (20711) | feeds=42 | cum_imp=187,613,369 | prior_exp=0.09771 | elapsed=131.8s
+  [GroupC] MSK day 11/14 (20713) | feeds=269,029 | cum_imp=208,266,594 | prior_exp=0.09771 | elapsed=138.7s
+  [GroupC] MSK day 12/14 (20714) | feeds=256,678 | cum_imp=228,219,586 | prior_exp=0.09794 | elapsed=145.4s
+  [GroupC] MSK day 13/14 (20715) | feeds=233,023 | cum_imp=246,742,312 | prior_exp=0.09813 | elapsed=150.4s
+  [GroupC] MSK day 14/14 (20716) | feeds=34 | cum_imp=246,745,836 | prior_exp=0.09833 | elapsed=150.4s
+[   159.7s] group C done
+[   160.1s] BUILD DONE {'v2_A': 45, 'v2_B': 29, 'v2_fresh': 45, 'new_local18': 18, 'new_userprev': 5, 'v2_C': 15}

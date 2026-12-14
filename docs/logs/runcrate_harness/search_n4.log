@@ -1,0 +1,10 @@
+/usr/lib/python3/dist-packages/scipy/__init__.py:146: UserWarning: A NumPy version >=1.17.3 and <1.25.0 is required for this version of SciPy (detected version 1.26.4
+  warnings.warn(f"A NumPy version >={np_minversion} and <{np_maxversion}"
+[    18.5s] data: 232 cols in 18 groups; train=11,649,831, hold=1,945,571, val=1,389,971, val_stale=1,389,971; stale groups=['new_itemlag', 'new_cluster']
+[    89.9s] DMatrix ready; checkpoints=[160, 220, 280, 340, 400]
+[    89.9s] BASE {"val": 0.3678505410469181, "early": 0.3671417364087647, "late": 0.3686276505506378, "hold": 0.39382697308168063, "k": 280, "ckpt_means": {"160": {"val": 0.37006015688556093, "val_stale": 0.37006015688556093, "hold": 0.3936541211164259}, "220": {"val": 0.36901980017327507, "val_stale": 0.36901980017327507, "hold": 0.3937576663302526}, "280": {"val": 0.3678505410469181, "val_stale": 0.3678505410469
+[   885.0s] arm re_all: feats=187 k=400 val=0.37412 stale=0.37412 hold=0.40231
+[   885.0s] SCREEN | re_all | 187 | +0.00627 (+6.9) | +0.00697 | +0.00552 | +0.00627 (+6.9) | +0.00848 (+10.7) | -0.00207 | PASS |
+[  1668.0s] arm variant_nopop: feats=115 k=280 val=0.37035 stale=0.37035 hold=0.39243
+[  1668.0s] SCREEN | variant_nopop | 115 | +0.00250 (+2.2) | +0.00365 | +0.00123 | +0.00250 (+2.2) | -0.00140 (-1.5) | -0.00297 | PASS |
+[  1668.0s] SCREEN-ONLY DONE

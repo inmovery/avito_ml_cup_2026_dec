@@ -1,0 +1,10 @@
+[     0.2s] {'train': (150000, 11649831), 'hold': (25000, 1945571), 'val': (14423, 1389971), 'test': (28595, 2904806)}
+[    49.2s] covis corpus train: seqs=2,566,708 events=453,292,301 pairs=143,621,769
+[    50.2s] covis corpus val: seqs=14,306 events=2,474,217 pairs=2,223,772
+[    51.4s] covis corpus test: seqs=28,487 events=4,949,894 pairs=4,524,492
+[    64.2s] covis pairs unique=98,327,880
+[   109.2s] covis train: nonzero=0.069
+[   116.7s] covis hold: nonzero=0.069
+[   121.5s] covis val: nonzero=0.017
+[   131.1s] covis test: nonzero=0.013
+[   131.4s] BUILD DONE {'v2_A': 45, 'v2_B': 29, 'v2_fresh': 45, 'new_local18': 18, 'new_userprev': 5, 're_encoder': 5, 'v2_C': 15, 're_covis': 4}

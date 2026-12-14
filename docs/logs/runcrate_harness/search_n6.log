@@ -1,0 +1,10 @@
+/usr/lib/python3/dist-packages/scipy/__init__.py:146: UserWarning: A NumPy version >=1.17.3 and <1.25.0 is required for this version of SciPy (detected version 1.26.4
+  warnings.warn(f"A NumPy version >={np_minversion} and <{np_maxversion}"
+[    17.8s] data: 232 cols in 18 groups; train=11,649,831, hold=1,945,571, val=1,389,971, val_stale=1,389,971; stale groups=['new_itemlag', 'new_cluster']
+[    89.0s] DMatrix ready; checkpoints=[160, 220, 280, 340, 400]
+[    89.0s] BASE {"val": 0.3678505410469181, "early": 0.3671417364087647, "late": 0.3686276505506378, "hold": 0.39382697308168063, "k": 280, "ckpt_means": {"160": {"val": 0.37006015688556093, "val_stale": 0.37006015688556093, "hold": 0.3936541211164259}, "220": {"val": 0.36901980017327507, "val_stale": 0.36901980017327507, "hold": 0.3937576663302526}, "280": {"val": 0.3678505410469181, "val_stale": 0.3678505410469
+[   868.3s] arm re_covis: feats=138 k=340 val=0.36823 stale=0.36823 hold=0.39581
+[   868.3s] SCREEN | re_covis | 138 | +0.00038 (+0.7) | +0.00061 | +0.00014 | +0.00038 (+0.7) | +0.00198 (+3.6) | -0.00041 | no |
+[  1637.4s] arm placebo_noise: feats=142 k=160 val=0.36982 stale=0.36982 hold=0.39415
+[  1637.4s] SCREEN | placebo_noise | 142 | +0.00197 (+3.5) | +0.00225 | +0.00166 | +0.00197 (+3.5) | +0.00032 (+0.8) | +0.00027 | PASS |
+[  1637.4s] SCREEN-ONLY DONE

@@ -1,0 +1,10 @@
+[    19.1s] rel_B train: (11649831, 58)
+[    22.2s] rel_B hold: (1945571, 58)
+[    24.5s] rel_B val: (1389971, 58)
+[    29.2s] rel_B test: (2904806, 58)
+[    29.2s] rel_A columns ['f1_feed_z', 'f3_minus_feed_max', 'f5', 'f4_div_f5', 'f5_feed_z', 'f1_minus_feed_max', 'f3_feed_z', 'cat_id', 'f1_mul_f5', 'f1_minus_cat_med']
+[    35.3s] rel_A train: (11649831, 20)
+[    36.4s] rel_A hold: (1945571, 20)
+[    37.2s] rel_A val: (1389971, 20)
+[    38.8s] rel_A test: (2904806, 20)
+[    38.8s] REL DONE

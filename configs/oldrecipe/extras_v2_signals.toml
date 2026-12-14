@@ -1,0 +1,25 @@
+# v2 per-candidate signals built under /data/full_v2/<split>/ on the A100 box (v2_l18_*, v2_src_*, v2_comp_*).
+# Names are expanded from <v2>/train/*.npy at start-up; every matched file must also exist for val and test.
+# Model scores and similarities: clip to [-10, 10] plus within-feed rank and z-score.
+# Counts (if a group is counts) should use scaling = "log_count"; edit per group once the files exist.
+
+[extra_dirs]
+v2 = "/data/full_v2"
+
+[[extras]]
+glob = "v2_l18_*"
+dir = "v2"
+scaling = "clip_10"
+rank_and_z = true
+
+[[extras]]
+glob = "v2_src_*"
+dir = "v2"
+scaling = "clip_10"
+rank_and_z = true
+
+[[extras]]
+glob = "v2_comp_*"
+dir = "v2"
+scaling = "clip_10"
+rank_and_z = true

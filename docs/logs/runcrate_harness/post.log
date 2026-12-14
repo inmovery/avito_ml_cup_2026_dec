@@ -1,0 +1,252 @@
+[13:09:47] fresh_lf ready
+[13:09:47] sigsearch build
+[13:37:08] early screening started (all arms except posclone-dependent)
+[14:01:46] gate: all builds done
+[14:01:46] fresh_lf ready
+[14:01:46] build ready
+[14:01:46] screening started on workers
+[14:02:26] tail started: re_posclone + re_all/everything now, greedy after early
+[14:05:54] tail restarted: A100 is 40GB, posclone arms queued after e1/e2
+[14:26:00] n6 worker2 reachable
+[14:26:00] n3 worker3 reachable
+[14:26:00] n4 worker4 reachable
+[14:26:00] n5 worker5 reachable
+[14:26:39] n6 worker2 ready, running re_covis,placebo_noise
+[14:26:40] n4 worker4 ready, running re_all,variant_nopop
+[14:26:48] n3 worker3 ready, running re_posclone,re_luo
+[14:26:50] n5 worker5 ready, running everything,re_comp
+[14:52:14] killed duplicates: e1 (covis/luo/placebo done elsewhere), n5 re_comp (done on A100)
+[14:52:14] n5 worker5 done (everything,re_comp)
+[14:53:59] n6 worker2 done (re_covis,placebo_noise)
+[14:54:30] n4 worker4 done (re_all,variant_nopop)
+[14:55:00] n3 worker3 done (re_posclone,re_luo)
+[14:56:05] q worker2 ready
+[14:56:05] q worker2 start null1
+[14:56:05] q worker4 ready
+[14:56:05] q worker4 start null2
+[14:56:05] q worker3 ready
+[14:56:05] q worker3 start null3
+[14:59:11] early worker worker6 done
+[14:59:37] early worker worker7 done
+[14:59:37] early screening done
+[15:00:15] posclone-dependent screening done
+[15:02:06] q worker6 ready
+[15:02:06] q worker6 start null4
+[15:02:06] q worker7 ready
+[15:02:06] q worker7 start c_core4
+[15:02:16] q worker7 done c_core4: 
+[15:02:16] q worker7 start c_core4_nofresh
+[15:02:17] q worker6 done null4: 
+[15:02:17] q worker6 start c_core4_noC
+[15:02:27] q worker7 done c_core4_nofresh: 
+[15:02:27] q worker7 start c_core4_covis
+[15:02:27] q worker6 done c_core4_noC: 
+[15:02:27] q worker6 start c_core4_posclone
+[15:02:37] q worker7 done c_core4_covis: 
+[15:02:37] q worker7 start c_core4_luo
+[15:02:38] q worker6 done c_core4_posclone: 
+[15:02:38] q worker6 start c_core4_itemlag
+[15:02:48] q worker7 done c_core4_luo: 
+[15:02:48] q worker7 start c_re_all_nofresh
+[15:02:48] q worker6 done c_core4_itemlag: 
+[15:02:48] q worker6 start c_pair_enc_comp
+[15:03:04] q worker8 ready
+[15:03:04] q worker8 start c_pair_enc_l18
+[15:03:17] q worker9 ready
+[15:03:17] q worker9 start null4
+[15:03:20] q worker10 ready
+[15:03:20] q worker10 start c_core4
+[15:04:27] refill worker7 sizes_match=NO
+[15:04:27] refill worker6 sizes_match=NO
+[15:04:29] q worker7 ready
+[15:04:29] q worker7 start c_core4_nofresh
+[15:04:29] q worker6 ready
+[15:04:29] q worker6 start c_core4_noC
+[15:05:40] q worker11 ready
+[15:05:40] q worker11 start c_core4_covis
+[15:10:29] q worker4 done null2: [   861.5s] arm base_v2: feats=134 k=220 val=0.36844 stale=0.36844 hold=0.39367
+[15:10:29] q worker4 start c_core4_posclone
+[15:10:37] q worker2 done null1: [   869.1s] arm base_v2: feats=134 k=220 val=0.36839 stale=0.36839 hold=0.39408
+[15:10:37] q worker2 start c_core4_luo
+[15:10:57] q worker3 done null3: [   889.1s] arm base_v2: feats=134 k=340 val=0.36689 stale=0.36689 hold=0.39414
+[15:10:57] q worker3 start c_core4_itemlag
+[15:20:12] q worker9 done null4: [  1011.2s] arm base_v2: feats=134 k=280 val=0.36724 stale=0.36724 hold=0.39389
+[15:20:12] q worker9 start c_re_all_nofresh
+[15:20:22] q worker8 done c_pair_enc_l18: [  1034.6s] SCREEN | pair_enc_l18 | 157 | +0.00414 (+5.3) | +0.00507 | +0.00312 | +0.00414 (+5.3) | +0.00222 (+3.6) | -0.00210 | PASS |
+[15:20:22] q worker8 start c_pair_enc_comp
+[15:20:45] q worker10 done c_core4: [  1040.8s] SCREEN | core4 | 175 | +0.00450 (+5.4) | +0.00543 | +0.00349 | +0.00450 (+5.4) | +0.00349 (+5.3) | +0.00048 | PASS |
+[15:20:45] q worker10 start c_pair_comp_l18
+[15:21:46] q worker6 done c_core4_noC: [  1032.7s] SCREEN | core4_noC | 160 | +0.00373 (+4.2) | +0.00443 | +0.00297 | +0.00373 (+4.2) | +0.00274 (+4.0) | -0.00228 | PASS |
+[15:21:46] q worker6 start c_pair_comp_src
+[15:21:59] q worker7 done c_core4_nofresh: [  1046.2s] SCREEN | core4_nofresh | 130 | +0.00378 (+3.5) | +0.00545 | +0.00194 | +0.00378 (+3.5) | -0.00032 (-0.4) | -0.00036 | PASS |
+[15:21:59] q worker7 start c_core4_r600
+[15:22:37] q worker11 done c_core4_covis: [  1013.7s] SCREEN | core4_covis | 179 | +0.00500 (+5.8) | +0.00617 | +0.00371 | +0.00500 (+5.8) | +0.00509 (+7.0) | -0.00230 | PASS |
+[15:22:37] q worker11 start c_rel_B
+[15:27:16] all screening done; final greedy
+[15:27:28] q worker4 done c_core4_posclone: [  1015.4s] SCREEN | core4_posclone | 177 | +0.00390 (+4.7) | +0.00473 | +0.00299 | +0.00390 (+4.7) | +0.00416 (+6.3) | -0.00053 | PASS |
+[15:27:28] q worker4 start c_rel_A
+[15:27:36] SEARCH FAILED
+[15:27:38] greedy restarted with model-noise threshold z_model
+[15:28:05] q worker2 done c_core4_luo: [  1044.5s] SCREEN | core4_luo | 181 | +0.00584 (+6.8) | +0.00614 | +0.00552 | +0.00584 (+6.8) | +0.00691 (+9.6) | +0.00057 | PASS |
+[15:28:05] q worker2 start c_rel_AB
+[15:28:23] q worker3 done c_core4_itemlag: [  1042.0s] SCREEN | core4_itemlag | 186 | +0.00511 (+6.1) | +0.00535 | +0.00484 | +0.00484 (+5.7) | +0.00364 (+5.5) | -0.00006 | PASS |
+[15:28:23] q worker3 start c_core4_relAB
+[15:30:51] PIPELINE DONE (greedy)
+[15:31:29] q a100 start v_core4_luo_s1951
+[15:37:28] q worker9 done c_re_all_nofresh: [  1032.6s] SCREEN | re_all_nofresh | 142 | +0.00625 (+5.8) | +0.00745 | +0.00493 | +0.00625 (+5.8) | +0.00665 (+7.4) | -0.00283 | PASS |
+[15:37:28] q worker9 start v_re_all_s1951
+[15:37:33] q worker8 done c_pair_enc_comp: [  1027.9s] SCREEN | pair_enc_comp | 145 | +0.00309 (+4.1) | +0.00398 | +0.00210 | +0.00309 (+4.1) | +0.00227 (+3.7) | -0.00275 | PASS |
+[15:37:33] q worker8 start v_core4_s1951
+[15:37:53] q worker10 done c_pair_comp_l18: [  1024.0s] SCREEN | pair_comp_l18 | 158 | +0.00312 (+4.5) | +0.00318 | +0.00304 | +0.00312 (+4.5) | +0.00205 (+3.8) | -0.00086 | PASS |
+[15:37:53] q worker10 start v_pair_enc_l18_s1951
+[15:38:55] q worker6 done c_pair_comp_src: [  1025.9s] SCREEN | pair_comp_src | 152 | +0.00264 (+3.6) | +0.00130 | +0.00411 | +0.00264 (+3.6) | +0.00287 (+5.1) | +0.00219 | PASS |
+[15:38:55] q worker6 start v_re_encoder_s1951
+[15:39:15] q worker11 done c_rel_B: [   993.6s] SCREEN | rel_B | 192 | +0.00071 (+1.0) | +0.00075 | +0.00067 | +0.00071 (+1.0) | -0.00002 (-0.0) | -0.00260 | no |
+[15:39:15] q worker11 start v_re_comp_s1951
+[15:44:08] q worker4 done c_rel_A: [   995.7s] SCREEN | rel_A | 154 | +0.00197 (+3.6) | +0.00147 | +0.00251 | +0.00197 (+3.6) | +0.00021 (+0.5) | +0.00207 | PASS |
+[15:44:08] q worker4 start v_new_local18_s1951
+[15:44:58] q worker2 done c_rel_AB: [  1009.5s] SCREEN | rel_AB | 212 | +0.00018 (+0.3) | -0.00050 | +0.00092 | +0.00018 (+0.3) | +0.00003 (+0.1) | -0.00236 | no |
+[15:44:58] q worker2 start v_re_luo_s1951
+[15:45:46] q a100 done v_core4_luo_s1951: [   849.0s] SCREEN | core4_luo | 181 | +0.00578 (+6.5) z'=+4.4 | +0.00554 | +0.00604 | +0.00578 (+6.5) | +0.00641 (+8.8) | +0.00147 | PASS |
+[15:45:46] q a100 start v_core4_luo_s2951
+[15:46:03] q worker3 done c_core4_relAB: [  1056.0s] SCREEN | core4_relAB | 253 | +0.00524 (+6.1) | +0.00551 | +0.00495 | +0.00524 (+6.1) | +0.00312 (+4.7) | -0.00003 | PASS |
+[15:46:03] q worker3 start v_re_all_s2951
+[16:00:09] q a100 done v_core4_luo_s2951: [   855.5s] SCREEN | core4_luo | 181 | +0.00510 (+5.9) z'=+3.9 | +0.00504 | +0.00517 | +0.00510 (+5.9) | +0.00733 (+10.0) | +0.00060 | PASS |
+[16:00:09] q a100 start v_core4_s2951
+[16:02:02] q worker2 done v_re_luo_s1951: [  1020.4s] SCREEN | re_luo | 140 | +0.00121 (+1.9) | +0.00016 | +0.00237 | +0.00121 (+1.9) | +0.00363 (+6.6) | +0.00035 | no |
+[16:02:02] q worker2 start v_pair_enc_l18_s2951
+[16:07:10] q worker7 done c_core4_r600: [  2707.7s] SCREEN | core4 | 175 | +0.00413 (+5.0) | +0.00440 | +0.00384 | +0.00413 (+5.0) | +0.00357 (+5.4) | +0.00144 | PASS |
+[16:07:10] q worker7 start v_re_encoder_s2951
+[16:09:13] q worker9 done v_re_all_s1951: [  1901.1s] SCREEN | re_all | 187 | +0.00565 (+6.2) | +0.00616 | +0.00510 | +0.00565 (+6.2) | +0.00822 (+10.5) | -0.00090 | PASS |
+[16:09:13] q worker9 start n4_core4_luo
+[16:09:30] q worker8 done v_core4_s1951: [  1912.6s] SCREEN | core4 | 175 | +0.00450 (+5.4) | +0.00680 | +0.00199 | +0.00450 (+5.4) | +0.00308 (+4.7) | -0.00093 | PASS |
+[16:09:30] q worker8 start n4_core4_luo_new3
+[16:09:46] q worker10 done v_pair_enc_l18_s1951: [  1908.9s] SCREEN | pair_enc_l18 | 157 | +0.00515 (+6.4) | +0.00591 | +0.00432 | +0.00515 (+6.4) | +0.00272 (+4.3) | -0.00091 | PASS |
+[16:09:46] q worker10 start n4_fdev
+[16:10:15] q worker11 done v_re_comp_s1951: [  1856.1s] SCREEN | re_comp | 140 | +0.00230 (+3.4) | +0.00177 | +0.00288 | +0.00230 (+3.4) | +0.00212 (+4.2) | +0.00023 | PASS |
+[16:10:15] q worker11 start n4_ftaste
+[16:10:50] q worker6 done v_re_encoder_s1951: [  1911.2s] SCREEN | re_encoder | 139 | +0.00137 (+1.9) | +0.00227 | +0.00039 | +0.00137 (+1.9) | +0.00047 (+0.9) | -0.00095 | no |
+[16:10:50] q worker6 start n4_cattrans
+[16:11:29] q worker9 done n4_core4_luo: 
+[16:11:29] q worker9 start n4_core4_luo_fdev
+[16:11:44] q worker8 done n4_core4_luo_new3: 
+[16:11:44] q worker8 start n4_core4_luo_ftaste
+[16:12:01] q worker10 done n4_fdev: 
+[16:12:01] q worker10 start n4_core4_luo_cattrans
+[16:12:32] q worker11 done n4_ftaste: 
+[16:12:32] q worker11 start n4_new3
+[16:13:04] q worker6 done n4_cattrans: 
+[16:13:04] q worker6 start v_re_comp_s2951
+[16:13:45] q worker9 done n4_core4_luo_fdev: 
+[16:13:45] q worker9 start v_new_local18_s2951
+[16:13:59] q worker8 done n4_core4_luo_ftaste: 
+[16:13:59] q worker8 start v_re_luo_s2951
+[16:14:14] q worker10 done n4_core4_luo_cattrans: 
+[16:14:14] q worker10 queue empty
+[16:14:23] q a100 done v_core4_s2951: [   845.6s] SCREEN | core4 | 175 | +0.00373 (+4.5) z'=+2.9 | +0.00448 | +0.00291 | +0.00373 (+4.5) | +0.00326 (+5.0) | +0.00225 | PASS |
+[16:14:48] q worker11 done n4_new3: 
+[16:14:48] q worker11 queue empty
+[16:15:14] q a100 start n4_core4_luo
+[16:15:17] q worker4 done v_new_local18_s1951: [  1865.4s] SCREEN | new_local18 | 152 | +0.00233 (+3.3) | +0.00276 | +0.00187 | +0.00233 (+3.3) | +0.00220 (+4.1) | -0.00080 | PASS |
+[16:15:17] q worker4 start n4_core4_luo_new3
+[16:15:17] q worker10 ready
+[16:15:17] q worker10 start n4_fdev
+[16:15:17] q worker11 ready
+[16:15:17] q worker11 start n4_ftaste
+[16:15:19] q worker6 done v_re_comp_s2951: 
+[16:15:19] q worker6 start n4_cattrans
+[16:16:01] q worker9 done v_new_local18_s2951: 
+[16:16:01] q worker9 start n4_core4_luo_fdev
+[16:16:15] q worker8 done v_re_luo_s2951: 
+[16:16:15] q worker8 start n4_core4_luo_ftaste
+[16:18:28] q worker3 done v_re_all_s2951: [  1941.0s] SCREEN | re_all | 187 | +0.00623 (+6.9) | +0.00684 | +0.00555 | +0.00623 (+6.9) | +0.00840 (+10.8) | -0.00192 | PASS |
+[16:18:28] q worker3 start n4_core4_luo_cattrans
+[16:24:00] q a100 done n4_core4_luo: [   521.9s] SCREEN | core4_luo | 181 | +0.00626 (+7.2) z'=+4.8 | +0.00594 | +0.00660 | +0.00626 (+7.2) | +0.00691 (+9.6) | -0.00186 | PASS |
+[16:24:00] q a100 start n4_new3
+[16:27:04] q worker10 done n4_fdev: [   704.2s] SCREEN | n_fdev | 141 | +0.00083 (+0.9) z'=+0.6 | +0.00054 | +0.00114 | +0.00083 (+0.9) | +0.01627 (+17.3) | -0.00000 | no |
+[16:27:04] q worker10 start v_re_comp_s2951
+[16:27:47] q worker6 done n4_cattrans: [   745.5s] SCREEN | n_cattrans | 140 | -0.00026 (-0.5) z'=-0.2 | -0.00077 | +0.00030 | -0.00026 (-0.5) | +0.00086 (+2.0) | -0.00063 | no |
+[16:27:47] q worker6 start v_new_local18_s2951
+[16:27:49] q worker11 done n4_ftaste: [   749.6s] SCREEN | n_ftaste | 146 | +0.00042 (+0.5) z'=+0.3 | +0.00019 | +0.00067 | +0.00042 (+0.5) | +0.00659 (+9.3) | -0.00388 | no |
+[16:27:49] q worker11 start v_re_luo_s2951
+[16:30:22] q worker4 done n4_core4_luo_new3: [   902.6s] SCREEN | core4_luo_new3 | 206 | +0.00530 (+5.0) z'=+3.7 | +0.00529 | +0.00531 | +0.00530 (+5.0) | +0.01983 (+19.5) | +0.00059 | PASS |
+[16:30:22] q worker4 queue empty
+[16:30:40] q worker9 done n4_core4_luo_fdev: [   876.4s] SCREEN | core4_luo_fdev | 188 | +0.00407 (+3.8) z'=+2.8 | +0.00381 | +0.00435 | +0.00407 (+3.8) | +0.01998 (+19.8) | +0.00183 | PASS |
+[16:30:40] q worker9 queue empty
+[16:31:14] q worker8 done n4_core4_luo_ftaste: [   897.1s] SCREEN | core4_luo_ftaste | 193 | +0.00631 (+6.4) z'=+4.6 | +0.00508 | +0.00766 | +0.00631 (+6.4) | +0.01156 (+13.7) | +0.00036 | PASS |
+[16:31:14] q worker8 queue empty
+[16:32:08] q a100 done n4_new3: [   484.7s] SCREEN | n_new3 | 159 | +0.00153 (+1.6) z'=+1.1 | +0.00058 | +0.00256 | +0.00153 (+1.6) | +0.01677 (+17.4) | +0.00161 | no |
+[16:33:18] q worker3 done n4_core4_luo_cattrans: [   888.1s] SCREEN | core4_luo_cattrans | 187 | +0.00572 (+6.6) z'=+4.4 | +0.00680 | +0.00453 | +0.00572 (+6.6) | +0.00615 (+8.4) | -0.00053 | PASS |
+[16:33:18] q worker3 queue empty
+[16:33:38] q worker2 done v_pair_enc_l18_s2951: [  1892.0s] SCREEN | pair_enc_l18 | 157 | +0.00471 (+6.0) | +0.00719 | +0.00198 | +0.00471 (+6.0) | +0.00188 (+3.1) | -0.00176 | PASS |
+[16:33:38] q worker2 queue empty
+[16:38:46] q worker2 ready
+[16:38:46] q worker2 start o5_a3
+[16:38:46] q worker4 ready
+[16:38:46] q worker8 ready
+[16:38:46] q worker4 start o5_core4_luo_a3
+[16:38:46] q worker8 start o5_prandom
+[16:38:46] q worker3 ready
+[16:38:46] q worker3 start o5_a3_s1951
+[16:38:46] q worker9 ready
+[16:38:46] q worker9 start o5_core4_luo_a3_s1951
+[16:38:59] q worker7 done v_re_encoder_s2951: [  1904.8s] SCREEN | re_encoder | 139 | +0.00218 (+3.1) | +0.00416 | +0.00002 | +0.00218 (+3.1) | +0.00028 (+0.5) | -0.00420 | PASS |
+[16:38:59] q worker7 start o5_a3_s2951
+[16:39:13] q worker11 done v_re_luo_s2951: [   681.3s] SCREEN | re_luo | 140 | +0.00065 (+1.0) z'=+0.6 | -0.00028 | +0.00167 | +0.00065 (+1.0) | +0.00386 (+6.9) | +0.00123 | no |
+[16:39:13] q worker11 start o5_core4_luo_a3_s2951
+[16:39:33] q worker10 done v_re_comp_s2951: [   746.8s] SCREEN | re_comp | 140 | +0.00090 (+1.4) z'=+0.8 | +0.00073 | +0.00108 | +0.00090 (+1.4) | +0.00205 (+4.0) | +0.00089 | no |
+[16:39:33] q worker10 queue empty
+[16:39:37] q worker6 done v_new_local18_s2951: [   708.1s] SCREEN | new_local18 | 152 | +0.00221 (+3.2) z'=+1.9 | +0.00262 | +0.00177 | +0.00221 (+3.2) | +0.00154 (+2.9) | -0.00195 | no |
+[16:39:37] q worker6 queue empty
+[16:50:10] q worker8 done o5_prandom: [   682.0s] SCREEN | old_prandom | 135 | +0.00203 (+3.2) z'=+1.8 | +0.00182 | +0.00225 | +0.00203 (+3.2) | +0.00088 (+2.3) | -0.00058 | no |
+[16:50:10] q worker8 queue empty
+[16:50:30] q worker2 done o5_a3: [   701.5s] SCREEN | old_a3 | 156 | +0.00108 (+1.7) z'=+0.9 | +0.00146 | +0.00066 | +0.00084 (+1.3) | -0.00045 (-1.0) | +0.00073 | no |
+[16:50:30] q worker2 queue empty
+[16:50:43] q worker3 done o5_a3_s1951: [   714.1s] SCREEN | old_a3 | 156 | +0.00060 (+0.9) z'=+0.5 | +0.00063 | +0.00056 | +0.00017 (+0.3) | +0.00004 (+0.1) | +0.00212 | no |
+[16:50:43] q worker3 queue empty
+[16:50:54] q worker7 done o5_a3_s2951: [   712.6s] SCREEN | old_a3 | 156 | +0.00083 (+1.3) z'=+0.7 | +0.00106 | +0.00058 | +0.00047 (+0.8) | +0.00081 (+1.8) | -0.00086 | no |
+[16:50:54] q worker7 queue empty
+[16:51:00] q worker2 ready
+[16:51:00] q worker2 start o5_prandom_s1951
+[16:51:00] q worker8 ready
+[16:51:00] q worker8 start o5_prandom_s2951
+[16:53:27] q worker4 done o5_core4_luo_a3: [   878.1s] SCREEN | core4_luo_a3 | 203 | +0.00651 (+7.3) z'=+5.0 | +0.00552 | +0.00760 | +0.00643 (+7.2) | +0.00688 (+9.3) | -0.00050 | PASS |
+[16:53:27] q worker4 start o5_core4_luo_prandom
+[16:53:42] q worker9 done o5_core4_luo_a3_s1951: [   892.3s] SCREEN | core4_luo_a3 | 203 | +0.00557 (+6.2) z'=+4.2 | +0.00578 | +0.00535 | +0.00516 (+5.7) | +0.00685 (+9.3) | +0.00079 | PASS |
+[16:53:42] q worker9 start o5_re_all_prandom
+[16:53:58] q worker11 done o5_core4_luo_a3_s2951: [   881.4s] SCREEN | core4_luo_a3 | 203 | +0.00557 (+6.1) z'=+4.2 | +0.00604 | +0.00506 | +0.00490 (+5.4) | +0.00739 (+9.9) | -0.00022 | PASS |
+[16:53:58] q worker11 queue empty
+[17:01:35] q worker9 done o5_re_all_prandom: [   469.3s] SCREEN | re_all_prandom | 188 | +0.00591 (+6.2) z'=+4.4 | +0.00580 | +0.00602 | +0.00591 (+6.2) | +0.00863 (+10.8) | -0.00032 | PASS |
+[17:01:35] q worker9 queue empty
+[17:02:24] q worker2 done o5_prandom_s1951: [   681.3s] SCREEN | old_prandom | 135 | +0.00207 (+3.1) z'=+1.8 | +0.00249 | +0.00161 | +0.00207 (+3.1) | -0.00038 (-1.0) | -0.00026 | no |
+[17:02:24] q worker2 queue empty
+[17:02:27] q worker8 done o5_prandom_s2951: [   684.0s] SCREEN | old_prandom | 135 | +0.00034 (+0.6) z'=+0.3 | +0.00054 | +0.00011 | +0.00034 (+0.6) | -0.00011 (-0.3) | +0.00059 | no |
+[17:02:27] q worker8 queue empty
+[17:07:37] q worker4 done o5_core4_luo_prandom: [   846.9s] SCREEN | core4_luo_prandom | 182 | +0.00651 (+7.1) z'=+4.9 | +0.00515 | +0.00800 | +0.00651 (+7.1) | +0.00665 (+9.1) | +0.00092 | PASS |
+[17:07:37] q worker4 queue empty
+[17:32:16] h2 build done
+[18:06:54] q a100 done h6_a: [  1047.1s] SCREEN | re_all | 187 | +0.00428 (+4.7) z'=+3.2 | +0.00443 | +0.00411 | +0.00428 (+4.7) | +0.00669 (+9.8) | -0.00288 | PASS | [  1560.0s] SCREEN | core4_luo | 181 | +0.00518 (+6.2) z'=+4.1 | +0.00570 | +0.00461 | +0.00518 (+6.2) | +0.00592 (+9.6) | -0.00162 | PASS | [  2064.3s] SCREEN | pair_enc_l18 | 157 | +0.00331 (+4.3) z'=+2.7 | +0.00453 | +0.00196 | +0.00331 (+4.3) | +0.00366 (+6.5) | -0.00454 | PASS | 
+[18:13:31] q a100 done h6_b: [  1986.7s] SCREEN | re_posclone | 136 | +0.00051 (+1.1) z'=+0.5 | +0.00005 | +0.00101 | +0.00051 (+1.1) | +0.00087 (+2.4) | +0.00098 | no | [  2196.9s] SCREEN | re_covis | 138 | +0.00052 (+1.0) z'=+0.5 | +0.00090 | +0.00010 | +0.00052 (+1.0) | +0.00112 (+2.5) | +0.00024 | no | [  2402.4s] SCREEN | n_ftaste | 146 | -0.00056 (-0.7) z'=-0.5 | -0.00066 | -0.00044 | -0.00056 (-0.7) | +0.00385 (+6.4) | -0.00444 | no | 
+[18:13:31] wave6 done
+[18:49:28] f worker12 reachable (0:5)
+[18:49:28] f worker13 reachable (5:9)
+[18:50:44] f worker13 data copied, running chunks 5:9
+[18:50:56] f worker12 data copied, running chunks 0:5
+[18:57:08] f worker14 reachable (9:13)
+[18:58:21] f worker14 data copied, running chunks 9:13
+[19:10:00] q a100 done w7_s951: [  1613.9s] SCREEN | re_all | 187 | +0.00552 (+6.2) z'=+4.2 | +0.00559 | +0.00544 | +0.00552 (+6.2) | +0.00817 (+10.4) | +0.00064 | PASS | [  2491.4s] SCREEN | max_pos | 241 | +0.00698 (+7.3) z'=+5.1 | +0.00655 | +0.00744 | +0.00678 (+7.1) | +0.00774 (+9.7) | +0.00133 | PASS | [  3380.2s] SCREEN | max_all | 329 | +0.00626 (+6.5) z'=+4.6 | +0.00643 | +0.00608 | +0.00629 (+6.5) | +0.00850 (+10.4) | +0.00000 | PASS | 
+[19:20:14] f worker13 done 5:9: 5 files
+[19:23:43] f worker14 done 9:13: 9 files
+[19:25:26] f worker12 done 0:5: 14 files
+[19:55:34] q a100 done w7_s1951: [  1457.7s] SCREEN | re_all | 187 | +0.00385 (+4.3) z'=+2.9 | +0.00412 | +0.00356 | +0.00385 (+4.3) | +0.00811 (+10.2) | -0.00513 | PASS | [  2086.8s] SCREEN | max_pos | 241 | +0.00619 (+6.5) z'=+4.6 | +0.00667 | +0.00565 | +0.00602 (+6.3) | +0.00792 (+9.8) | +0.00099 | PASS | [  2725.3s] SCREEN | max_all | 329 | +0.00629 (+6.4) z'=+4.6 | +0.00648 | +0.00608 | +0.00606 (+6.2) | +0.00819 (+10.0) | +0.00042 | PASS | 
+[20:04:26] big build FAILED
+[20:41:13] q a100 done w7_s2951: [  1459.9s] SCREEN | re_all | 187 | +0.00506 (+5.8) z'=+3.9 | +0.00608 | +0.00394 | +0.00506 (+5.8) | +0.00838 (+10.9) | -0.00418 | PASS | [  2090.9s] SCREEN | max_pos | 241 | +0.00641 (+6.7) z'=+4.7 | +0.00623 | +0.00661 | +0.00667 (+6.9) | +0.00819 (+10.3) | -0.00221 | PASS | [  2730.6s] SCREEN | max_all | 329 | +0.00627 (+6.7) z'=+4.7 | +0.00789 | +0.00450 | +0.00641 (+6.7) | +0.00884 (+11.0) | -0.00153 | PASS | 
+[20:41:13] wave7 done
+[21:01:20] q a100 done w8_s951: [   665.2s] SCREEN | max_pos | 241 | +0.00707 (+7.5) z'=+5.3 | +0.00735 | +0.00677 | +0.00705 (+7.4) | +0.00831 (+10.5) | +0.00140 | PASS | [   923.3s] SCREEN | max_pos_old | 276 | +0.00605 (+6.3) z'=+4.5 | +0.00610 | +0.00599 | +0.00588 (+6.1) | +0.00774 (+9.7) | -0.00323 | PASS | [  1175.3s] SCREEN | old_in34 | 169 | -0.00063 (-1.3) z'=-0.6 | -0.00080 | -0.00045 | -0.00063 (-1.3) | -0.00002 (-0.1) | -0.00194 | no | 
+[21:06:10] wave8 stopped: old_in34 was misaligned (package row order != v2 order)
+[21:13:17] wave8 restarted with aligned old_in34
+[21:15:46] q a100 done w8_s951: [   144.6s] SCREEN | max_pos | 241 | +0.00707 (+7.5) z'=+5.3 | +0.00735 | +0.00677 | +0.00705 (+7.4) | +0.00831 (+10.5) | +0.00140 | PASS | [   144.6s] SCREEN | max_pos_old | 276 | +0.00605 (+6.3) z'=+4.5 | +0.00610 | +0.00599 | +0.00588 (+6.1) | +0.00774 (+9.7) | -0.00323 | PASS | [   144.6s] SCREEN | old_in34 | 169 | -0.00063 (-1.3) z'=-0.6 | -0.00080 | -0.00045 | -0.00063 (-1.3) | -0.00002 (-0.1) | -0.00194 | no | 
+[21:31:05] q a100 done w8_s1951: [   655.0s] SCREEN | max_pos | 241 | +0.00846 (+8.9) z'=+6.2 | +0.00885 | +0.00804 | +0.00837 (+8.6) | +0.00779 (+9.8) | +0.00495 | PASS | [   914.3s] SCREEN | max_pos_old | 276 | +0.01037 (+10.3) z'=+7.5 | +0.01075 | +0.00995 | +0.01024 (+10.2) | +0.00970 (+11.5) | +0.00531 | PASS | 
+[21:46:24] q a100 done w8_s2951: [   654.7s] SCREEN | max_pos | 241 | +0.00699 (+7.4) z'=+5.2 | +0.00723 | +0.00672 | +0.00685 (+7.2) | +0.00904 (+11.5) | -0.00143 | PASS | [   914.1s] SCREEN | max_pos_old | 276 | +0.00971 (+9.5) z'=+6.9 | +0.00994 | +0.00946 | +0.00940 (+9.2) | +0.00995 (+11.8) | +0.00274 | PASS | 
+[21:46:24] wave8 done
+[21:57:17] w8b_s951 done

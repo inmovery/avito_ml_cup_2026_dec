@@ -1,0 +1,14 @@
+# Версии узла, на котором считалась волна 1. Полный список: requirements_hub_freeze.txt
+numpy==2.2.6
+scipy==1.15.3
+numba==0.68.1
+polars==2.0.0
+pyarrow==25.0.1
+xgboost==3.2.0
+lightgbm==4.7.0
+catboost==1.2.10
+scikit-learn
+threadpoolctl
+# На узлах стояла сборка torch 2.8.0+cu128. Для GPU ставьте её по инструкции pytorch.org
+torch>=2.8
+pytest

@@ -1,0 +1,10 @@
+/usr/lib/python3/dist-packages/scipy/__init__.py:146: UserWarning: A NumPy version >=1.17.3 and <1.25.0 is required for this version of SciPy (detected version 1.26.4
+  warnings.warn(f"A NumPy version >={np_minversion} and <{np_maxversion}"
+[    18.4s] data: 232 cols in 18 groups; train=11,649,831, hold=1,945,571, val=1,389,971, val_stale=1,389,971; stale groups=['new_itemlag', 'new_cluster']
+[    90.6s] DMatrix ready; checkpoints=[160, 220, 280, 340, 400]
+[    90.6s] BASE {"val": 0.3678505410469181, "early": 0.3671417364087647, "late": 0.3686276505506378, "hold": 0.39382697308168063, "k": 280, "ckpt_means": {"160": {"val": 0.37006015688556093, "val_stale": 0.37006015688556093, "hold": 0.3936541211164259}, "220": {"val": 0.36901980017327507, "val_stale": 0.36901980017327507, "hold": 0.3937576663302526}, "280": {"val": 0.3678505410469181, "val_stale": 0.3678505410469
+[   891.2s] arm re_posclone: feats=136 k=340 val=0.36822 stale=0.36822 hold=0.39487
+[   891.2s] SCREEN | re_posclone | 136 | +0.00037 (+0.7) | +0.00081 | -0.00010 | +0.00037 (+0.7) | +0.00105 (+2.6) | -0.00032 | no |
+[  1688.8s] arm re_luo: feats=140 k=400 val=0.36993 stale=0.36993 hold=0.39790
+[  1688.9s] SCREEN | re_luo | 140 | +0.00208 (+3.3) | +0.00215 | +0.00201 | +0.00208 (+3.3) | +0.00407 (+7.4) | +0.00084 | PASS |
+[  1688.9s] SCREEN-ONLY DONE

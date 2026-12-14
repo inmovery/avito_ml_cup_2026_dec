@@ -1,0 +1,21 @@
+[     2.7s] local18 val_c0
+[   771.4s] gpu_hist val_c0
+[   771.8s] val: feeds 0-14,423 of 14,423 done
+[   772.1s] val: wrote 36 columns x 1,389,971 rows
+[   775.9s] local18 test_c0
+[  2321.0s] gpu_hist test_c0
+[  2322.0s] test: feeds 0-28,595 of 28,595 done
+[  2322.5s] test: wrote 36 columns x 2,904,806 rows
+[  2384.4s] local18 train_c0
+Traceback (most recent call last):
+  File "/usr/lib/python3.10/runpy.py", line 196, in _run_module_as_main
+    return _run_code(code, main_globals, None,
+  File "/usr/lib/python3.10/runpy.py", line 86, in _run_code
+    exec(code, run_globals)
+  File "/data/avito_v2/src/sigsearch/build_full_v2.py", line 75, in <module>
+    names = B.COLS[g] if g in B.COLS else None
+  File "/data/avito_v2/src/sigsearch/build_full_v2.py", line 51, in main
+    if not (lo <= c0 // a.chunk < hi):
+  File "/data/avito_v2/src/sigsearch/build.py", line 630, in fam_gpu_hist
+    E = torch.from_numpy(np.ascontiguousarray(emb)).to(dev)
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 19.45 GiB. GPU 0 has a total capacity of 39.49 GiB of which 18.91 GiB is free. Process 339301 has 20.07 GiB memory in use. Including non-PyTorch memory, this process has 512.00 MiB memory in use. Of the allocated memory 8.12 MiB is allocated by PyTorch, and 3.88 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)

@@ -1,0 +1,6 @@
+[     0.8s] {'train': (150000, 11649831), 'hold': (25000, 1945571), 'val': (14423, 1389971), 'test': (28595, 2904806)}
+[    88.0s] encoder train: coverage=0.988
+[   105.1s] encoder hold: coverage=0.989
+[   115.1s] encoder val: coverage=0.986
+[   132.9s] encoder test: coverage=0.991
+[   133.0s] BUILD DONE {'v2_A': 45, 'v2_B': 29, 'v2_fresh': 45, 'new_local18': 18, 'new_userprev': 5, 're_encoder': 5}

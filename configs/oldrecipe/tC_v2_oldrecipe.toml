@@ -1,0 +1,64 @@
+# T-C v2 (HSTU + DCNv2 + SetRank, 59.9M + wrapper) trained with the old winning recipe.
+# Entry point: python -m src.tC_hstu_ranker.train_oldrecipe --recipe configs/oldrecipe/tC_v2_oldrecipe.toml ...
+# The [targets] / [schedule] values are those of avito_ranker configs/recipes/student_wide.toml.
+
+family = "tC"
+name = "tC_v2_oldrecipe"
+
+[model]                      # kwargs of HSTUDCNSetRanker: the wave-1 width
+d_hist = 512
+n_hist_layers = 6
+n_hist_heads = 8
+d_dcn = 512
+n_dcn_layers = 3
+d_set = 768
+n_cross_layers = 2
+n_set_layers = 4
+n_set_heads = 12
+d_ff = 2048
+dropout = 0.05
+hist_causal = true
+grad_checkpoint = false      # true trades ~25% speed for memory if a batch does not fit
+
+[wrapper]
+domain_embedding = true      # row 0 production order / row 1 random order; val+test use row 1
+position_head_hidden = 768   # auxiliary production-order head: LN, Linear(1536, 768), GELU, Linear(768, 1)
+extra_hidden = 1024          # MLP of the extra inputs: Linear(n, 1024), GELU, Linear(1024, d_set)
+
+[targets]
+teacher = ""                 # set with --teacher <file.npy>; "" = clicks only
+teacher_weight = 0.5         # target = 0.5 * clicks / n_clicks + 0.5 * softmax(teacher)
+position_weight = 0.5        # production-order loss weight until the cooldown ...
+position_weight_end = 0.1    # ... then annealed with the learning rate to this
+position_temperature = 10.0  # target softmax(-position / 10)
+
+[schedule]
+epochs = 10
+learning_rate = 2e-3         # Muon (match_rms_adamw) and AdamW share it
+weight_decay = 0.02
+warmup_steps = 500
+cooldown_fraction = 0.2      # 1-sqrt decay to 3% over the last 20% of the steps
+final_lr_fraction = 0.03
+exploration_probability = 0.02   # chance that a cooldown step trains on random-order feeds
+exploration_threshold = 0.5      # pool: p_random > 0.5 ...
+exploration_min_feed_size = 50   # ... and >= 50 candidates (p = 0 below)
+grad_clip = 1.0
+ema_decay = 0.0              # > 0: also keep an EMA over the cooldown and write *_ema predictions
+keep = "last"                # the old all-data runs keep the last step
+
+[batches]
+max_candidates = 16384       # padded candidates per step (old: 32768 for a 2M-param model)
+max_feeds = 256              # feeds per step at most (old: 512); also the loss normaliser
+size_step = 16
+eval_max_candidates = 32768
+eval_max_feeds = 512
+num_workers = 10
+dense_stat_batches = 40
+
+[data]
+max_hist_len = 256
+
+[eval]
+eval_every = 10000           # early-val NDCG (7,543 feeds) in the log; never used to choose anything
+eval_feeds = 0               # 0 = all early val feeds
+log_every = 500
